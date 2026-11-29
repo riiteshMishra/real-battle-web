@@ -210,7 +210,7 @@ const DownloadPage = () => {
                           />
                         </span>
 
-                        <p className="mt-5 font-mono text-[10px] font-bold tracking-[0.22em] text-muted-foreground">
+                        <p className="mt-5 font-body text-[10px] font-bold tracking-[0.22em] text-muted-foreground">
                           STEP {String(index + 1).padStart(2, "0")}
                         </p>
 

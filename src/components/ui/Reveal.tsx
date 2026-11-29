@@ -1,7 +1,8 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
-import { useReveal } from "@/src/hooks/useReveal";
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+import { fadeUp, viewportOnce } from "@/src/lib/motion";
 
 interface RevealProps {
   children: ReactNode;
@@ -9,18 +10,22 @@ interface RevealProps {
   delay?: number;
 }
 
-/** Wraps content in a scroll-triggered fade-up. Motion is CSS-only. */
+/**
+ * Shared scroll reveal. Existing call sites keep the same API, so every
+ * section upgrades to Framer Motion without individual component changes.
+ */
 export default function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const ref = useReveal<HTMLDivElement>();
-
   return (
-    <div
-      ref={ref}
+    <motion.div
       data-reveal
-      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
       className={className}
+      variants={fadeUp}
+      custom={delay / 1000}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

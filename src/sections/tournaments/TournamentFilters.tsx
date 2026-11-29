@@ -33,8 +33,8 @@ export default function TournamentFilters({
             className={cn(
               "h-10 shrink-0 snap-start cursor-pointer rounded-full border px-4 text-[13px] font-medium whitespace-nowrap transition-colors",
               isActive
-                ? "border-brand bg-brand-soft text-brand"
-                : "border-border bg-card text-muted-foreground hover:border-dim hover:text-foreground",
+                ? "border-brand/30 bg-brand-soft text-brand shadow-card"
+                : "border-border bg-card text-muted-foreground shadow-card hover:border-brand/30 hover:text-foreground",
             )}
           >
             {filter.label}

@@ -28,14 +28,22 @@ export default function DesktopNavigation({
             key={link.href}
             href={link.href}
             aria-current={isCurrent ? "page" : undefined}
+            data-active={isCurrent}
             className={cn(
-              "rounded-full px-4 py-2 text-[13px] font-medium transition-colors",
+              "nav-link group relative rounded-full px-4 py-2 text-[13px] font-medium",
               isCurrent
-                ? "bg-brand-soft text-brand"
+                ? "bg-brand-soft font-semibold text-brand"
                 : "text-muted-foreground hover:bg-elevated hover:text-foreground",
             )}
           >
             {link.label}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-x-4 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-brand-fill transition-transform duration-300 ease-out group-hover:scale-x-100 motion-reduce:transition-none",
+                isCurrent && "scale-x-100",
+              )}
+            />
           </Link>
         );
       })}

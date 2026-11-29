@@ -8,7 +8,7 @@ export default function PhonePreview() {
     <div aria-hidden="true" className="relative mx-auto w-full max-w-[17rem]">
       <div className="glow-brand absolute -inset-8 -z-10 rounded-full" />
 
-      <div className="relative rounded-[2.4rem] border border-border bg-background p-2 shadow-[0_40px_120px_rgba(0,0,0,0.65)]">
+      <div className="relative rounded-[2.4rem] border border-border bg-card p-2 shadow-float">
         <div className="relative overflow-hidden rounded-[2rem] border border-border-subtle bg-surface">
           <div className="flex items-center justify-between px-5 pt-4 text-[9px] text-dim">
             <span>20:00</span>

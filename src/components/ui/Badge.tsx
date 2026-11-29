@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 type Tone = "neutral" | "brand" | "success";
 
 const toneClasses: Record<Tone, string> = {
-  neutral: "border-border bg-card text-muted-foreground",
-  brand: "border-brand/30 bg-brand-soft text-brand",
-  success: "border-success/30 bg-success-soft text-success",
+  neutral: "border-border bg-elevated text-blue-grey",
+  brand: "border-brand/25 bg-brand-soft text-brand",
+  success: "border-success/25 bg-success-soft text-success",
 };
 
 interface BadgeProps {
@@ -37,7 +37,7 @@ export default function Badge({
           className={cn(
             "size-1.5 rounded-full",
             tone === "success" && "bg-success",
-            tone === "brand" && "bg-brand",
+            tone === "brand" && "bg-brand-fill",
             tone === "neutral" && "bg-dim",
           )}
         />

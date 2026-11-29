@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/src/components/layout/Footer";
+import ParticleBackground from "@/src/components/effects/ParticleBackground";
 import PageHero from "@/src/components/ui/PageHero";
 import Reveal from "@/src/components/ui/Reveal";
 import SectionHeading from "@/src/components/ui/SectionHeading";
@@ -104,12 +105,13 @@ const AboutPage = () => {
           description="Real Battle is a competitive Free Fire tournament platform for Indian players. Our job is simple: publish the rules clearly, verify results honestly, and keep the arena focused on skill."
         />
 
-        <section className="section-space">
-          <div className="container-page">
+        <section className="section-space relative isolate overflow-hidden">
+          <ParticleBackground preset="ambient" intensity={0.45} />
+          <div className="container-page relative">
             <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
               <Reveal>
                 <p className="eyebrow mb-4">
-                  <span className="inline-block size-1.5 rounded-full bg-brand" />
+                  <span className="inline-block size-1.5 rounded-full bg-brand-fill ring-2 ring-brand-soft" />
                   Why we exist
                 </p>
 

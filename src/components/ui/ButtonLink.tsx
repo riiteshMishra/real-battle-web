@@ -7,11 +7,11 @@ type Size = "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-brand-fill text-brand-foreground hover:bg-brand-hover focus-visible:outline-brand",
+    "bg-brand-fill text-brand-foreground shadow-cta hover:bg-brand-hover focus-visible:outline-brand",
   secondary:
-    "border border-border bg-card text-foreground hover:border-dim hover:bg-elevated",
+    "border border-border bg-card text-foreground shadow-card hover:border-brand/40 hover:bg-elevated",
   success:
-    "bg-success-fill text-success-foreground hover:bg-success-deep focus-visible:outline-success",
+    "bg-success-fill text-success-foreground hover:bg-mint focus-visible:outline-success",
   ghost: "text-foreground hover:text-brand",
 };
 

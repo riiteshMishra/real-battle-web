@@ -1,6 +1,14 @@
+"use client";
+
+import { motion } from "framer-motion";
 import type { Tournament } from "@/src/services/tournaments/types";
-import Reveal from "@/src/components/ui/Reveal";
 import TournamentCard from "@/src/sections/tournaments/TournamentCard";
+import {
+  cardHover,
+  fadeUp,
+  staggerContainer,
+  viewportOnce,
+} from "@/src/lib/motion";
 
 interface TournamentGridProps {
   tournaments: Tournament[];
@@ -12,14 +20,23 @@ export default function TournamentGrid({
   isDemo,
 }: TournamentGridProps) {
   return (
-    <Reveal className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+      className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3"
+    >
       {tournaments.map((tournament) => (
-        <TournamentCard
+        <motion.div
           key={tournament.id}
-          tournament={tournament}
-          isDemo={isDemo}
-        />
+          variants={fadeUp}
+          whileHover={cardHover}
+          className="h-full"
+        >
+          <TournamentCard tournament={tournament} isDemo={isDemo} />
+        </motion.div>
       ))}
-    </Reveal>
+    </motion.div>
   );
 }

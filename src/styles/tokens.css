@@ -1,75 +1,117 @@
 /* -------------------------------------------------------------------------
    Real Battle design tokens — single source of truth.
-   Permanent dark theme. Four colour families only: red, green, white, black.
-   Contrast ratios are documented next to each token pair and verified in
-   docs/theme-report.md.
+
+   LIGHT THEME. Yellow is the primary accent and is used for actions and key
+   information only. Pastel blue / mint carry decoration; deep navy carries
+   typography. Every component consumes these tokens — no raw brand hex
+   values belong in components.
+
+   Contrast notes (on white / near-white surfaces):
+   --foreground #0B1B2B  ~16.9:1   body + headings
+   --muted-foreground    ~5.3:1    secondary copy
+   --brand #A16207       ~5.0:1    keyword text, icons, active states
+   --brand-fill #FFC928  with navy foreground for solid buttons
    ------------------------------------------------------------------------- */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Black — structure */
-  --background: #0a0a0a;
-  --surface: #111111;
-  --card: #181818;
-  --elevated: #222222;
-  --border: #333333;
-  --border-subtle: #292929;
+  /* Centralized brand typography — change these two variables only to
+     retheme every heading and every body/general UI text on the site. */
+  --font-heading: var(--font-open-sans), sans-serif;
+  --font-body: var(--font-roboto), sans-serif;
 
-  /* White — typography */
-  --foreground: #f5f5f5;
-  --muted-foreground: #b3b3b3;
-  --dim: #8f8f8f;
-  --inverse: #0a0a0a;
+  /* Structure — white surfaces on a soft grey page */
+  --background: #ffffff;
+  --surface: #f0f2f5; /* Light Grey */
+  --card: #ffffff;
+  --elevated: #f7f9fc;
+  --border: #dce3ea;
+  --border-subtle: #ebeff4;
 
-  /* Red — brand and actions */
-  --brand: #e5484d; /* 5.06:1 on #0a0a0a — text, icons, active states */
-  --brand-fill: #cc3340; /* 4.68:1 with #f5f5f5 — solid buttons */
-  --brand-hover: #b42332; /* 5.97:1 with #f5f5f5 — hover fill */
-  --brand-soft: #261013; /* 4.60:1 with --brand — red-text surfaces */
-  --brand-foreground: #f5f5f5;
+  /* Typography — deep navy / blue grey */
+  --foreground: #0b1b2b;
+  --muted-foreground: #566e7b;
+  --dim: #5b7180;
+  --inverse: #ffffff;
+  --navy: #0b1b2b;
+  --blue-grey: #607d8b;
 
-  /* Green — success, rewards, verified states */
-  --success: #22c55e; /* 8.69:1 on #0a0a0a — text and icons */
-  --success-fill: #16a36a; /* 6.11:1 with #0a0a0a — solid fills */
-  --success-deep: #15803d;
-  --success-soft: #102b20;
-  --success-foreground: #0a0a0a;
+  /* Brand — Yellow accent.
+     --brand is the accessible deep-gold variant for text and icons;
+     --brand-fill is the exact #FFC928 accent used for solid actions. */
+  --brand: #a16207;
+  --brand-fill: #ffc928;
+  --brand-hover: #f2b800;
+  --brand-soft: #fff6d9;
+  --brand-foreground: #0b1b2b;
+  --yellow: #ffc928;
+
+  /* Decorative pastels */
+  --soft-blue: #b3d9ff;
+  --soft-blue-soft: #ecf5ff;
+  --soft-blue-ink: #7393b0;
+  --mint: #c8e6c9;
+  --mint-soft: #eaf7ec;
+
+  /* Success / rewards — mint family */
+  --success: #1f7a5c;
+  --success-fill: #c8e6c9;
+  --success-deep: #18634b;
+  --success-soft: #eaf7ec;
+  --success-foreground: #0b1b2b;
+
+  /* Functional status colours (used sparingly) */
+  --live: #d64550;
+  --live-soft: #fdecee;
+  --info: #2f6fa8;
+  --info-soft: #e7f2fd;
+
+  /* Elevation */
+  --elevation-card:
+    0 1px 2px rgba(11, 27, 43, 0.04), 0 12px 32px rgba(11, 27, 43, 0.06);
+  --elevation-soft:
+    0 1px 2px rgba(11, 27, 43, 0.03), 0 24px 60px rgba(11, 27, 43, 0.07);
+  --elevation-float: 0 18px 50px rgba(11, 27, 43, 0.12);
+  --elevation-cta: 0 8px 24px rgba(255, 201, 40, 0.28);
 
   /* shadcn/ui compatibility layer (consumed by generated primitives) */
   --background-foreground: var(--foreground);
   --card-foreground: var(--foreground);
-  --popover: var(--elevated);
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--brand-fill);
   --primary-foreground: var(--brand-foreground);
   --primary-hover: var(--brand-hover);
-  --secondary: var(--card);
+  --secondary: var(--elevated);
   --secondary-foreground: var(--foreground);
   --accent: var(--elevated);
   --accent-foreground: var(--foreground);
-  --muted: var(--card);
+  --muted: var(--surface);
   --muted-foreground-token: var(--muted-foreground);
   --input: var(--border);
   --ring: var(--brand);
-  --destructive: var(--brand-fill);
-  --danger: var(--brand);
+  --destructive: var(--live);
+  --danger: var(--live);
 
-  --radius: 1rem;
+  --radius: 0.8rem;
 
   --sidebar: var(--surface);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--brand-fill);
   --sidebar-primary-foreground: var(--brand-foreground);
-  --sidebar-accent: var(--card);
+  --sidebar-accent: var(--elevated);
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--brand);
 }
 
 @theme inline {
-  --font-sans: var(--font-dm-sans);
-  --font-heading: var(--font-space-grotesk);
+  /* Tailwind theme exposes the same centralized variables as utilities:
+     font-sans -> body font, font-display -> heading font.
+     `.font-heading` / `.font-body` are defined once in globals.css. */
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -88,12 +130,26 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-foreground: var(--brand-foreground);
+  --color-yellow: var(--yellow);
+
+  --color-soft-blue: var(--soft-blue);
+  --color-soft-blue-soft: var(--soft-blue-soft);
+  --color-soft-blue-ink: var(--soft-blue-ink);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-blue-grey: var(--blue-grey);
+  --color-navy: var(--navy);
 
   --color-success: var(--success);
   --color-success-fill: var(--success-fill);
   --color-success-deep: var(--success-deep);
   --color-success-soft: var(--success-soft);
   --color-success-foreground: var(--success-foreground);
+
+  --color-live: var(--live);
+  --color-live-soft: var(--live-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -116,6 +172,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-soft: var(--elevation-soft);
+  --shadow-float: var(--elevation-float);
+  --shadow-cta: var(--elevation-cta);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

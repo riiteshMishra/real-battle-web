@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { FiArrowRight } from "react-icons/fi";
 import { getTournaments } from "@/src/services/tournaments";
 import ButtonLink from "@/src/components/ui/ButtonLink";
+import ParticleBackground from "@/src/components/effects/ParticleBackground";
 import Container from "@/src/components/ui/Container";
 import SectionHeading from "@/src/components/ui/SectionHeading";
 import { EmptyState, ErrorState } from "@/src/components/ui/States";
@@ -59,9 +60,10 @@ export default function TournamentSection({
     <section
       id="tournaments"
       aria-labelledby="tournaments-title"
-      className="section-space relative overflow-hidden border-y border-border-subtle bg-surface"
+      className="snap-section section-space relative isolate overflow-hidden border-y border-border-subtle bg-surface"
     >
-      <div className="pointer-events-none absolute inset-0">
+      <ParticleBackground preset="ambient" intensity={0.5} />
+      <div className="pointer-events-none absolute inset-0 -z-20">
         <div className="glow-brand absolute top-0 left-1/3 size-[32rem] opacity-50" />
       </div>
 

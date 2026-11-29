@@ -1,21 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { Open_Sans, Roboto } from "next/font/google";
 import "@/src/styles/globals.css";
 import { Toaster } from "sonner";
-import { cn } from "@/lib/utils";
 import Navbar from "@/src/components/layout/Navbar";
+import MotionProvider from "@/src/components/motion/MotionProvider";
+import ParticlesRoot from "@/src/components/effects/ParticlesRoot";
 import QueryProvider from "@/src/providers/QueryProvider";
 import { siteConfig } from "@/src/config/site";
 
-const spaceGrotesk = Space_Grotesk({
+/* Final brand typography. Font files are self-hosted by Next.js at build
+   time; the family assignment lives in one place — src/styles/tokens.css. */
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-open-sans",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const roboto = Roboto({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-roboto",
   display: "swap",
 });
 
@@ -93,8 +96,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0A0A0A",
-  colorScheme: "dark",
+  themeColor: "#FFFFFF",
+  colorScheme: "light",
 };
 
 const structuredData = {
@@ -124,7 +127,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={cn("h-full", spaceGrotesk.variable, dmSans.variable)}
+      className={`h-full ${openSans.variable} ${roboto.variable}`}
     >
       <body className="min-h-full">
         <script
@@ -145,17 +148,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <Toaster
           position="top-right"
-          theme="dark"
+          theme="light"
           richColors
           className="select-none"
         />
 
-        <QueryProvider>
-          <Navbar />
-          <div id="main-content" tabIndex={-1} className="outline-none pb-20 lg:pb-0">
-            {children}
-          </div>
-        </QueryProvider>
+        <MotionProvider>
+          <ParticlesRoot>
+          <QueryProvider>
+            <Navbar />
+            <div
+              id="main-content"
+              tabIndex={-1}
+              className="outline-none pb-20 lg:pb-0"
+            >
+              {children}
+            </div>
+          </QueryProvider>
+          </ParticlesRoot>
+        </MotionProvider>
       </body>
     </html>
   );

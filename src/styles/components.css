@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------------------
-   Real Battle shared primitives.
+   Real Battle shared primitives (light theme).
    Everything here consumes tokens from tokens.css. No raw brand hex values
    should appear in components.
    ------------------------------------------------------------------------- */
@@ -38,7 +38,7 @@
   color: var(--brand);
 }
 
-/* Flat brand emphasis replaces the old multi-colour gradients. */
+/* Yellow family emphasis for the few words that matter. */
 .text-emphasis {
   color: var(--brand);
 }
@@ -50,11 +50,13 @@
 .surface-card {
   background: var(--card);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--elevation-card);
 }
 
 .surface-elevated {
-  background: var(--elevated);
+  background: linear-gradient(160deg, var(--card), var(--elevated));
   border: 1px solid var(--border);
+  box-shadow: var(--elevation-soft);
 }
 
 .hairline {
@@ -63,27 +65,68 @@
   background: var(--border-subtle);
 }
 
+/* -------------------------------------------------------------------------
+   Restrained glassmorphism — floating elements only. Soft blur, white tint,
+   1px light border, inner highlight and a gentle shadow. Never used on
+   full sections or dense content blocks.
+   ------------------------------------------------------------------------- */
+.glass-panel {
+  background: color-mix(in srgb, var(--card) 74%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    var(--elevation-float);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.glass-chip {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 30px rgba(11, 27, 43, 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+/* Navigation underline. The header's hide/show entrance is handled by
+   Framer Motion in Navbar.tsx. All motion respects reduced-motion. */
+.nav-link {
+  position: relative;
+  transition:
+    color 250ms ease,
+    background-color 250ms ease;
+}
+
+
+
 .grid-backdrop {
   background-image:
-    linear-gradient(to right, rgba(245, 245, 245, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 245, 245, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(96, 125, 139, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 125, 139, 0.09) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 78%);
 }
 
+/* Light pastel wash behind the hero. */
 .hero-vignette {
   background:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.62) 0%, rgba(10, 10, 10, 0.45) 36%, rgba(10, 10, 10, 0.88) 82%, #0a0a0a 100%),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.3) 55%, rgba(10, 10, 10, 0.72) 100%);
+    linear-gradient(180deg, rgba(236, 245, 255, 0.7) 0%, rgba(255, 255, 255, 0.55) 52%, #ffffff 100%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 55%, rgba(236, 245, 255, 0.75) 100%);
 }
 
-/* Subtle brand lighting, used only behind key anchors. */
+/* Decorative pastel lighting, used only behind key anchors. */
 .glow-brand {
-  background: radial-gradient(circle, rgba(229, 72, 77, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 201, 40, 0.32) 0%, rgba(255, 201, 40, 0) 70%);
 }
 
 .glow-success {
-  background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(200, 230, 201, 0.72) 0%, rgba(200, 230, 201, 0) 70%);
+}
+
+.glow-blue {
+  background: radial-gradient(circle, rgba(179, 217, 255, 0.72) 0%, rgba(179, 217, 255, 0) 70%);
 }
 
 .card-sheen {
@@ -99,9 +142,9 @@
   padding: 1px;
   background: linear-gradient(
     150deg,
-    rgba(245, 245, 245, 0.18),
-    rgba(245, 245, 245, 0.02) 40%,
-    rgba(229, 72, 77, 0.16) 100%
+    rgba(255, 255, 255, 0.95),
+    rgba(179, 217, 255, 0.25) 45%,
+    rgba(255, 201, 40, 0.35) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -190,4 +233,19 @@ details > summary {
 
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+/* -------------------------------------------------------------------------
+   Selective scroll snapping. Proximity only, desktop only, and disabled for
+   reduced motion so long/interactive content always scrolls naturally.
+   ------------------------------------------------------------------------- */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
 }

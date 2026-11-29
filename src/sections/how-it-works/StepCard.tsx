@@ -1,5 +1,9 @@
+"use client";
+
+import { motion } from "framer-motion";
 import type { IconType } from "react-icons";
 import type { ReactNode } from "react";
+import { baseTransition, viewportOnce } from "@/src/lib/motion";
 
 interface StepCardProps {
   id: string;
@@ -7,36 +11,75 @@ interface StepCardProps {
   description: string;
   icon: IconType;
   connector?: ReactNode;
+  index?: number;
+  active?: boolean;
 }
 
-/** One numbered step in a journey timeline. */
+const tileTones = [
+  "bg-soft-blue-soft",
+  "bg-mint-soft",
+  "bg-brand-soft",
+  "bg-soft-blue-soft",
+];
+const iconTones = ["text-info", "text-success", "text-brand", "text-info"];
+
+/** One numbered step in the platform journey. */
 export default function StepCard({
   id,
   title,
   description,
   icon: Icon,
   connector,
+  index = 0,
+  active = false,
 }: StepCardProps) {
+  const tone = index % tileTones.length;
+
   return (
-    <li className="relative border-l border-border pl-8 md:border-l-0 md:pl-0">
+    <motion.li
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportOnce}
+      transition={{ ...baseTransition, delay: index * 0.08 }}
+      className="relative"
+    >
       {connector}
 
-      <span className="absolute top-0 -left-[13px] flex size-6 items-center justify-center rounded-full border border-border bg-surface md:static md:mb-5 md:size-10">
-        <span className="size-2 rounded-full bg-brand md:hidden" />
-        <Icon aria-hidden="true" className="hidden size-4 text-brand md:block" />
-      </span>
+      <motion.span
+        aria-hidden="true"
+        className="absolute top-9 left-1/2 z-10 hidden size-3 -translate-x-1/2 rounded-full border-2 border-white bg-brand-fill shadow-card lg:block"
+        animate={{ scale: active ? 1.15 : 0.7, opacity: active ? 1 : 0.45 }}
+        transition={{ duration: 0.35 }}
+      />
 
-      <div className="pb-2">
-        <p className="font-mono text-[10px] font-bold tracking-[0.24em] text-dim">
-          STEP {id}
+      <div className="surface-card relative h-full overflow-hidden rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none">
+        <span
+          aria-hidden="true"
+          className="absolute -top-3 right-3 font-heading text-6xl leading-none font-bold text-soft-blue-ink"
+        >
+          {id}
+        </span>
+
+        <motion.span
+          className={`relative flex size-12 items-center justify-center rounded-2xl ${tileTones[tone]}`}
+          animate={{ scale: active ? 1.06 : 1 }}
+          transition={{ duration: 0.35 }}
+        >
+          <Icon aria-hidden="true" className={`size-5 ${iconTones[tone]}`} />
+        </motion.span>
+
+        <p className="relative mt-7 text-[10px] font-bold tracking-[0.24em] text-brand uppercase">
+          Step {id}
         </p>
 
-        <h3 className="mt-3 text-lg font-semibold text-foreground">{title}</h3>
+        <h3 className="relative mt-2 text-lg font-bold text-foreground">
+          {title}
+        </h3>
 
-        <p className="mt-2 text-[13px] leading-6 text-muted-foreground">
+        <p className="relative mt-2 text-[13px] leading-6 text-muted-foreground">
           {description}
         </p>
       </div>
-    </li>
+    </motion.li>
   );
 }

@@ -1,8 +1,12 @@
+"use client";
+
+import { motion } from "framer-motion";
 import FooterBrand from "@/src/components/layout/footer/FooterBrand";
 import FooterLinks, {
   type FooterLinkGroup,
 } from "@/src/components/layout/footer/FooterLinks";
 import FooterMeta from "@/src/components/layout/footer/FooterMeta";
+import { fadeUp, viewportOnce } from "@/src/lib/motion";
 
 const exploreLinks = [
   { label: "Tournaments", href: "/tournaments" },
@@ -37,7 +41,13 @@ const footerGroups: FooterLinkGroup[] = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border-subtle bg-surface">
+    <motion.footer
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+      className="relative overflow-hidden border-t border-border-subtle bg-surface"
+    >
       <div className="container-page relative py-14 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.35fr_2fr]">
           <FooterBrand />
@@ -46,6 +56,6 @@ export default function Footer() {
 
         <FooterMeta />
       </div>
-    </footer>
+    </motion.footer>
   );
 }

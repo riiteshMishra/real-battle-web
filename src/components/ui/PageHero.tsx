@@ -33,7 +33,7 @@ export default function PageHero({
       <div className="container-page py-16 sm:py-20 lg:py-24">
         <Reveal className="max-w-3xl">
           <p className="eyebrow mb-4">
-            <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brand" />
+            <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brand-fill ring-2 ring-brand-soft" />
             {eyebrow}
           </p>
 

@@ -116,7 +116,7 @@ const ContactPage = () => {
 
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="mt-4 inline-flex break-all text-[13px] font-semibold text-foreground underline decoration-white/25 underline-offset-4 hover:decoration-brand"
+                      className="mt-4 inline-flex break-all text-[13px] font-semibold text-foreground underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
                     >
                       {siteConfig.email}
                     </a>
@@ -191,7 +191,7 @@ const ContactPage = () => {
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
               <Reveal>
                 <p className="eyebrow mb-4">
-                  <span className="inline-block size-1.5 rounded-full bg-brand" />
+                  <span className="inline-block size-1.5 rounded-full bg-brand-fill ring-2 ring-brand-soft" />
                   Better tickets
                 </p>
 

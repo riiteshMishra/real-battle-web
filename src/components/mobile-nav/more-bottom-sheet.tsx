@@ -30,7 +30,7 @@ export default function MoreBottomSheet({ open, links, meta, onClose }: MoreBott
         type="button"
         aria-label="Close more menu"
         onClick={onClose}
-        className="absolute inset-0 bg-black/60"
+        className="absolute inset-0 bg-navy/40 backdrop-blur-sm"
       />
       <div
         className="border-border-subtle bg-background absolute inset-x-0 bottom-0 rounded-t-2xl border-t"

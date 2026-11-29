@@ -5,7 +5,7 @@
 @import "./components.css";
 
 /* -------------------------------------------------------------------------
-   Base — permanent dark theme, no light variant and no theme switcher.
+   Base — light theme. No dark variant and no theme switcher.
    ------------------------------------------------------------------------- */
 
 @layer base {
@@ -31,8 +31,8 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: var(--font-heading);
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
@@ -41,7 +41,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--brand) 45%, transparent);
+    background: color-mix(in oklab, var(--brand-fill) 65%, white);
     color: var(--foreground);
   }
 
@@ -60,12 +60,26 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #333333;
+    background: #c9d4de;
     border-radius: 999px;
     border: 2px solid var(--background);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #454545;
+    background: #aebecd;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Centralized typography utilities. These are the ONLY font-family class
+   declarations in the project; both resolve to the variables in tokens.css.
+   ------------------------------------------------------------------------- */
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
   }
 }

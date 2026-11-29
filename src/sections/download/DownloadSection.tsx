@@ -25,11 +25,13 @@ export default function DownloadSection() {
     <section
       id="download"
       aria-labelledby="download-title"
-      className="section-space relative overflow-hidden border-y border-border-subtle bg-surface"
+      className="snap-section section-space relative overflow-hidden border-y border-border-subtle"
     >
-      <div className="pointer-events-none absolute inset-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-linear-to-br from-soft-blue-soft via-background to-brand-soft/70" />
         <div className="grid-backdrop absolute inset-0 opacity-25" />
         <div className="glow-brand absolute top-1/2 left-1/2 size-[38rem] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+        <div className="glow-success absolute -right-32 -bottom-40 size-[28rem] opacity-60" />
       </div>
 
       <Container className="relative">

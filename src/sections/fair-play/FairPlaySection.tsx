@@ -88,7 +88,7 @@ export default function FairPlaySection() {
               ].map((tag) => (
                 <span
                   key={tag.label}
-                  className={`absolute ${tag.className} rounded-full border border-border bg-surface px-3 py-1 text-[9px] font-bold tracking-[0.16em] text-dim uppercase`}
+                  className={`absolute ${tag.className} rounded-full border border-border bg-white px-3 py-1 text-[9px] font-bold tracking-[0.16em] text-blue-grey uppercase shadow-card`}
                 >
                   {tag.label}
                 </span>

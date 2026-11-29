@@ -25,25 +25,25 @@ const modeMeta: Record<
   solo: {
     label: "Solo Battle Royale",
     icon: FiTarget,
-    art: "from-brand/25 via-brand/5 to-transparent",
-    text: "text-brand",
+    art: "from-soft-blue via-soft-blue-soft to-transparent",
+    text: "text-info",
   },
   squad: {
     label: "Squad Classic",
     icon: GiCrossedSwords,
-    art: "from-white/10 via-white/[0.03] to-transparent",
-    text: "text-foreground",
+    art: "from-mint via-mint-soft to-transparent",
+    text: "text-success",
   },
   "clash-squad": {
     label: "Clash Squad 4v4",
     icon: GiTrophyCup,
-    art: "from-success/20 via-success/5 to-transparent",
-    text: "text-success",
+    art: "from-yellow via-brand-soft to-transparent",
+    text: "text-brand",
   },
   scrim: {
     label: "Free Entry Scrim",
     icon: FiZap,
-    art: "from-success/15 via-success/5 to-transparent",
+    art: "from-mint via-soft-blue-soft to-transparent",
     text: "text-success",
   },
 };
@@ -54,23 +54,23 @@ const statusMeta: Record<
 > = {
   "registration-open": {
     label: "Registration open",
-    className: "border-success/30 bg-success-soft text-success",
+    className: "border-success/25 bg-success-soft text-success",
     dot: "bg-success",
   },
   "starting-soon": {
     label: "Starting soon",
-    className: "border-brand/30 bg-brand-soft text-brand",
-    dot: "bg-brand",
+    className: "border-brand/25 bg-brand-soft text-brand",
+    dot: "bg-brand-fill",
   },
   live: {
     label: "Live now",
-    className: "border-brand/40 bg-brand-soft text-brand",
-    dot: "bg-brand animate-battle-pulse",
+    className: "border-live/25 bg-live-soft text-live",
+    dot: "bg-live animate-battle-pulse",
   },
   completed: {
     label: "Completed",
-    className: "border-border bg-card text-muted-foreground",
-    dot: "bg-dim",
+    className: "border-border bg-elevated text-blue-grey",
+    dot: "bg-blue-grey",
   },
 };
 
@@ -101,7 +101,7 @@ export default function TournamentCard({
   const isFull = slotsLeft === 0;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-card transition-colors duration-300 hover:border-border">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border-subtle bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-soft motion-reduce:transform-none">
       <div className="relative h-32 overflow-hidden border-b border-border-subtle">
         <div className={cn("absolute inset-0 bg-linear-to-br", mode.art)} />
         <div className="absolute inset-0 grid-backdrop opacity-25" />
@@ -127,7 +127,7 @@ export default function TournamentCard({
             </span>
 
             {isDemo && (
-              <span className="rounded-full border border-border bg-background/70 px-2 py-0.5 text-[9px] font-bold tracking-[0.16em] text-dim uppercase">
+              <span className="rounded-full border border-white/70 bg-white/80 px-2 py-0.5 text-[9px] font-bold tracking-[0.16em] text-blue-grey uppercase">
                 Sample
               </span>
             )}
@@ -184,7 +184,7 @@ export default function TournamentCard({
             <p className="text-[10px] font-semibold tracking-[0.16em] text-dim uppercase">
               Prize pool
             </p>
-            <p className="mt-1 font-heading text-2xl font-semibold tracking-tight text-success">
+            <p className="mt-1 font-heading text-2xl font-bold tracking-tight text-brand">
               {tournament.prizePool > 0
                 ? inr.format(tournament.prizePool)
                 : "Practice"}
@@ -204,7 +204,7 @@ export default function TournamentCard({
 
         {(tournament.perKill > 0 || tournament.booyahBonus > 0) && (
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-border-subtle bg-surface px-3 py-2">
+            <div className="rounded-xl border border-border-subtle bg-elevated px-3 py-2">
               <p className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.14em] text-dim uppercase">
                 <FiTarget aria-hidden="true" className="size-3 text-brand" />
                 Per kill
@@ -214,7 +214,7 @@ export default function TournamentCard({
               </p>
             </div>
 
-            <div className="rounded-xl border border-border-subtle bg-surface px-3 py-2">
+            <div className="rounded-xl border border-border-subtle bg-elevated px-3 py-2">
               <p className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.14em] text-dim uppercase">
                 <FiAward aria-hidden="true" className="size-3 text-success" />
                 Booyah
@@ -245,12 +245,12 @@ export default function TournamentCard({
             aria-valuemax={100}
             aria-valuenow={fillPercent}
             aria-label={`${tournament.title} slots filled`}
-            className="mt-2 h-1.5 overflow-hidden rounded-full bg-elevated"
+            className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface"
           >
             <div
               className={cn(
                 "h-full rounded-full transition-[width] duration-700",
-                fillPercent > 85 ? "bg-brand" : "bg-success",
+                fillPercent > 85 ? "bg-brand-fill" : "bg-success-fill",
               )}
               style={{ width: `${fillPercent}%` }}
             />
@@ -259,7 +259,7 @@ export default function TournamentCard({
 
         <Link
           href="/download"
-          className="group/cta mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-fill text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand-hover"
+          className="group/cta mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-fill text-sm font-semibold text-brand-foreground shadow-cta transition-colors hover:bg-brand-hover"
         >
           {isFull
             ? "Join waitlist in app"

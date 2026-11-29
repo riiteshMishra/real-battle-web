@@ -14,9 +14,9 @@ interface DownloadButtonProps {
 
 const variantClasses = {
   primary:
-    "bg-brand-fill text-brand-foreground hover:bg-brand-hover shadow-[0_12px_36px_rgba(204,51,64,0.22)]",
+    "bg-brand-fill text-brand-foreground shadow-cta hover:bg-brand-hover",
   secondary:
-    "border border-border bg-card text-foreground hover:border-dim hover:bg-elevated",
+    "border border-border bg-card text-foreground shadow-card hover:border-brand/40 hover:bg-elevated",
   ghost: "text-foreground hover:text-brand",
 };
 

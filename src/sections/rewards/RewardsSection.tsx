@@ -71,7 +71,7 @@ export default function RewardsSection() {
             >
               Har Kill Matters.
               <br />
-              <span className="text-emphasis-success">Every Move Counts.</span>
+              <span className="text-emphasis">Every Move Counts.</span>
             </h2>
 
             <p className="mt-5 max-w-lg text-[15px] leading-7 text-muted-foreground">

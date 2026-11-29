@@ -20,7 +20,7 @@ const OgImage = () => {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0A0A0A",
+          background: "#FFFFFF",
           padding: "72px",
           position: "relative",
         }}
@@ -28,25 +28,25 @@ const OgImage = () => {
         <div
           style={{
             position: "absolute",
-            top: "-180px",
-            left: "-60px",
-            width: "620px",
-            height: "620px",
+            top: "-200px",
+            left: "-80px",
+            width: "640px",
+            height: "640px",
             borderRadius: "9999px",
             background:
-              "radial-gradient(circle, rgba(229,72,77,0.32) 0%, rgba(229,72,77,0) 70%)",
+              "radial-gradient(circle, rgba(179,217,255,0.65) 0%, rgba(179,217,255,0) 70%)",
           }}
         />
         <div
           style={{
             position: "absolute",
             bottom: "-220px",
-            right: "-80px",
+            right: "-60px",
             width: "620px",
             height: "620px",
             borderRadius: "9999px",
             background:
-              "radial-gradient(circle, rgba(34,197,94,0.18) 0%, rgba(34,197,94,0) 70%)",
+              "radial-gradient(circle, rgba(255,201,40,0.42) 0%, rgba(255,201,40,0) 70%)",
           }}
         />
 
@@ -56,11 +56,11 @@ const OgImage = () => {
               width: "56px",
               height: "56px",
               borderRadius: "16px",
-              background: "#CC3340",
+              background: "#FFC928",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#F5F5F5",
+              color: "#0B1B2B",
               fontSize: "24px",
               fontWeight: 700,
             }}
@@ -70,7 +70,7 @@ const OgImage = () => {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span
               style={{
-                color: "#F5F5F5",
+                color: "#0B1B2B",
                 fontSize: "26px",
                 fontWeight: 700,
                 letterSpacing: "0.02em",
@@ -80,7 +80,7 @@ const OgImage = () => {
             </span>
             <span
               style={{
-                color: "#B3B3B3",
+                color: "#607D8B",
                 fontSize: "12px",
                 letterSpacing: "0.32em",
                 marginTop: "4px",
@@ -94,7 +94,7 @@ const OgImage = () => {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span
             style={{
-              color: "#E5484D",
+              color: "#A16207",
               fontSize: "16px",
               fontWeight: 700,
               letterSpacing: "0.3em",
@@ -105,27 +105,27 @@ const OgImage = () => {
 
           <span
             style={{
-              color: "#F5F5F5",
-              fontSize: "86px",
+              color: "#0B1B2B",
+              fontSize: "84px",
               fontWeight: 700,
               letterSpacing: "-0.04em",
               lineHeight: 1.02,
               marginTop: "18px",
             }}
           >
-            Game Khelo.
+            Play. Compete.
           </span>
 
           <span
             style={{
-              color: "#E5484D",
-              fontSize: "86px",
+              color: "#A16207",
+              fontSize: "84px",
               fontWeight: 700,
               letterSpacing: "-0.04em",
               lineHeight: 1.02,
             }}
           >
-            Battle Jeeto.
+            Win.
           </span>
         </div>
 
@@ -134,20 +134,20 @@ const OgImage = () => {
             display: "flex",
             alignItems: "center",
             gap: "28px",
-            color: "#B3B3B3",
+            color: "#607D8B",
             fontSize: "18px",
-            borderTop: "1px solid #333333",
+            borderTop: "1px solid #DCE3EA",
             paddingTop: "28px",
           }}
         >
           <span>Solo</span>
-          <span style={{ color: "#555555" }}>·</span>
+          <span style={{ color: "#C9D4DE" }}>·</span>
           <span>Squad</span>
-          <span style={{ color: "#555555" }}>·</span>
+          <span style={{ color: "#C9D4DE" }}>·</span>
           <span>Clash Squad 4v4</span>
-          <span style={{ color: "#555555" }}>·</span>
+          <span style={{ color: "#C9D4DE" }}>·</span>
           <span>Free-entry scrims</span>
-          <span style={{ marginLeft: "auto", color: "#22C55E" }}>
+          <span style={{ marginLeft: "auto", color: "#1F7A5C" }}>
             realbattle.in
           </span>
         </div>

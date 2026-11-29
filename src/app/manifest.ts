@@ -7,8 +7,8 @@ const manifest = (): MetadataRoute.Manifest => ({
     "Competitive Free Fire tournaments for Indian players: solo, squad and Clash Squad battles with verified results.",
   start_url: "/",
   display: "standalone",
-  background_color: "#0A0A0A",
-  theme_color: "#0A0A0A",
+  background_color: "#FFFFFF",
+  theme_color: "#FFFFFF",
   lang: "en-IN",
   icons: [
     {

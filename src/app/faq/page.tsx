@@ -79,7 +79,7 @@ const FaqPage = () => {
           <div className="container-page">
             <Reveal>
               <div className="surface-card card-sheen relative overflow-hidden rounded-3xl p-7 sm:p-10">
-                <div className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(229,72,77,0.18),transparent_70%)]" />
+                <div className="glow-brand pointer-events-none absolute -top-24 -right-16 size-56 rounded-full opacity-70" />
 
                 <div className="relative grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
                   <div>

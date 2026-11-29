@@ -34,12 +34,12 @@ export default function SectionHeading({
       <div className={cn("max-w-2xl", centered && "mx-auto")}>
         {eyebrow && (
           <p className="eyebrow mb-4">
-            <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brand" />
+            <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-brand-fill ring-2 ring-brand-soft" />
             {eyebrow}
           </p>
         )}
 
-        <h2 className="text-[clamp(1.85rem,4vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-foreground">
+        <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.06] font-bold tracking-[-0.04em] text-foreground">
           {title}
         </h2>
 

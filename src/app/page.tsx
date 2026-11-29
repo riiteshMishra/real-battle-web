@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/src/components/layout/Footer";
 import HeroSection from "@/src/sections/hero/HeroSection";
+import StatsSection from "@/src/sections/stats/StatsSection";
 import TournamentSection from "@/src/sections/tournaments/TournamentSection";
 import HowItWorksSection from "@/src/sections/how-it-works/HowItWorksSection";
 import RewardsSection from "@/src/sections/rewards/RewardsSection";
@@ -57,6 +58,7 @@ export default function Home() {
       />
       <main>
         <HeroSection />
+        <StatsSection />
         <TournamentSection />
         <HowItWorksSection />
         <RewardsSection />
