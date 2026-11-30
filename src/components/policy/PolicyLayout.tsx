@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Footer from "@/src/components/layout/Footer";
 import PolicySidebar from "./PolicySidebar";
 import PolicyMobileNavigation from "./PolicyMobileNavigation";
-import BackToTop from "./BackToTop";
+// FIX: GLOBAL SCROLL PROGRESS REPLACES POLICY BACK TO TOP
 import ReadingProgress from "./ReadingProgress";
 
 interface PolicyTocItem {
@@ -44,7 +44,7 @@ export default function PolicyLayout({
         </div>
       </div>
 
-      <BackToTop />
+      {/* FIX: GLOBAL SCROLL PROGRESS REPLACES POLICY BACK TO TOP */}
       <Footer />
     </div>
   );

@@ -50,6 +50,11 @@ const nextConfig: NextConfig = {
   },
 
   turbopack: {}, // DEFAULT BY NEXT
+
+  // FIX: TREE-SHAKE BARREL IMPORTS FOR HEAVIER PACKAGES
+  experimental: {
+    optimizePackageImports: ["lucide-react", "react-icons", "framer-motion"],
+  },
 };
 
 export default nextConfig;

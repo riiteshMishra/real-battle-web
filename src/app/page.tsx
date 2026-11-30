@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import Footer from "@/src/components/layout/Footer";
+import dynamic from "next/dynamic";
 import HeroSection from "@/src/sections/hero/HeroSection";
-import StatsSection from "@/src/sections/stats/StatsSection";
-import TournamentSection from "@/src/sections/tournaments/TournamentSection";
-import HowItWorksSection from "@/src/sections/how-it-works/HowItWorksSection";
-import RewardsSection from "@/src/sections/rewards/RewardsSection";
-import FairPlaySection from "@/src/sections/fair-play/FairPlaySection";
-import DownloadSection from "@/src/sections/download/DownloadSection";
-import CommunitySection from "@/src/sections/community/CommunitySection";
-import FaqSection from "@/src/sections/faq/FaqSection";
-import FinalCtaSection from "@/src/sections/final-cta/FinalCtaSection";
+
+// FIX: CODE-SPLIT BELOW-THE-FOLD SECTIONS TO REDUCE INITIAL JS
+const Footer = dynamic(() => import("@/src/components/layout/Footer"));
+const StatsSection = dynamic(() => import("@/src/sections/stats/StatsSection"));
+const TournamentSection = dynamic(() => import("@/src/sections/tournaments/TournamentSection"));
+const HowItWorksSection = dynamic(() => import("@/src/sections/how-it-works/HowItWorksSection"));
+const RewardsSection = dynamic(() => import("@/src/sections/rewards/RewardsSection"));
+const FairPlaySection = dynamic(() => import("@/src/sections/fair-play/FairPlaySection"));
+const DownloadSection = dynamic(() => import("@/src/sections/download/DownloadSection"));
+const CommunitySection = dynamic(() => import("@/src/sections/community/CommunitySection"));
+const FaqSection = dynamic(() => import("@/src/sections/faq/FaqSection"));
+const FinalCtaSection = dynamic(() => import("@/src/sections/final-cta/FinalCtaSection"));
 
 export const metadata: Metadata = {
   description:

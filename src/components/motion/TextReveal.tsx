@@ -24,6 +24,8 @@ interface TextRevealProps {
   as?: Tag;
   className?: string;
   delay?: number;
+  // FIX: ALLOW ABOVE-THE-FOLD TEXT TO RENDER VISIBLE FOR LCP
+  initial?: "hidden" | false;
 }
 
 /** Word-by-word scroll reveal. Words remain real DOM text for SEO/a11y. */
@@ -32,6 +34,7 @@ export default function TextReveal({
   as = "span",
   className,
   delay = 0,
+  initial = "hidden",
 }: TextRevealProps) {
   const MotionTag = tags[as] as typeof motion.div;
   const words = text.split(" ");
@@ -41,7 +44,7 @@ export default function TextReveal({
       className={className}
       variants={staggerContainer}
       custom={delay / 1000}
-      initial="hidden"
+      initial={initial === false ? false : "hidden"}
       whileInView="visible"
       viewport={viewportOnce}
     >

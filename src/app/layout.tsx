@@ -7,17 +7,21 @@ import MotionProvider from "@/src/components/motion/MotionProvider";
 import ParticlesRoot from "@/src/components/effects/ParticlesRoot";
 import QueryProvider from "@/src/providers/QueryProvider";
 import { siteConfig } from "@/src/config/site";
+import ScrollProgressLoader from "@/src/components/scroll/ScrollProgressLoader";
 
 /* Final brand typography. Font files are self-hosted by Next.js at build
    time; the family assignment lives in one place — src/styles/tokens.css. */
+// FIX: LIMIT FONT WEIGHTS TO THOSE ACTUALLY USED TO REDUCE FONT PAYLOAD
 const openSans = Open_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-open-sans",
   display: "swap",
 });
 
 const roboto = Roboto({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-roboto",
   display: "swap",
 });
@@ -167,6 +171,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </QueryProvider>
           </ParticlesRoot>
         </MotionProvider>
+      {/* FIX: MOUNTED SCROLL PROGRESS AND BACK TO TOP */}
+      <ScrollProgressLoader />
       </body>
     </html>
   );

@@ -3,8 +3,14 @@ import HeroContent from "@/src/sections/hero/HeroContent";
 import HeroActions from "@/src/sections/hero/HeroActions";
 import HeroVisual from "@/src/sections/hero/HeroVisual";
 import Reveal from "@/src/components/ui/Reveal";
-import ParticleBackground from "@/src/components/effects/ParticleBackground";
+import dynamic from "next/dynamic";
 import ParallaxVisual from "@/src/components/motion/ParallaxVisual";
+
+// FIX: LAZY LOAD PARTICLE LAYER TO KEEP TSPARTICLES OUT OF INITIAL BUNDLE
+// FIX: LAZY LOAD PARTICLE LAYER TO KEEP TSPARTICLES OUT OF INITIAL BUNDLE
+const ParticleBackground = dynamic(
+  () => import("@/src/components/effects/ParticleBackground"),
+);
 
 export default function HeroSection() {
   return (

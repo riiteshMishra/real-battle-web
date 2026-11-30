@@ -67,6 +67,9 @@ function ParticleBackground({
 
   const onLoaded = useCallback(() => undefined, []);
 
+  // FIX: SKIP PARTICLE LAYER ON MOBILE TO REDUCE JS AND MAIN-THREAD WORK
+  if (device === "mobile") return null;
+
   if (reduceMotion) return null;
 
   return (
