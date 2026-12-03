@@ -62,7 +62,7 @@ const stats: {
 
 export default function StatsSection() {
   return (
-    <section aria-label="Real Battle at a glance" className="snap-section relative bg-surface py-14 sm:py-16">
+    <section aria-label="Real Battle at a glance" className="relative bg-surface py-14 sm:py-16">
       <Container>
         <Reveal>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

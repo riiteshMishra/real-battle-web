@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { focusPolicySection } from "./focus-section";
 
 interface PolicyTocItem {
   id: string;
@@ -55,6 +56,9 @@ export default function PolicySidebar({ items, title }: PolicySidebarProps) {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                onClick={() => {
+                  requestAnimationFrame(() => focusPolicySection(item.id));
+                }}
                 aria-current={isActive ? "location" : undefined}
                 className={cn(
                   "block rounded-md px-2.5 py-1.5 text-sm leading-5 transition-colors",

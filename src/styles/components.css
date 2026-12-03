@@ -236,16 +236,9 @@ details > summary::-webkit-details-marker {
 }
 
 /* -------------------------------------------------------------------------
-   Selective scroll snapping. Proximity only, desktop only, and disabled for
-   reduced motion so long/interactive content always scrolls naturally.
+   Phase 1: global scroll snapping was removed before Lenis enablement.
+   It previously applied `y proximity` on desktop to five homepage sections,
+   creating a subtle settle at major section boundaries. Expected UX change:
+   desktop scrolling is now continuous with no automatic snap; anchor links
+   still land correctly through the existing `scroll-padding-top`.
    ------------------------------------------------------------------------- */
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-
-  .snap-section {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-  }
-}

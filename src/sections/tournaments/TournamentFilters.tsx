@@ -19,6 +19,7 @@ export default function TournamentFilters({
     <div
       role="group"
       aria-label="Filter tournaments"
+      data-lenis-prevent-touch
       className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
     >
       {tournamentFilters.map((filter) => {

@@ -1,8 +1,10 @@
 "use client";
 
 import type { MotionValue } from "framer-motion";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { scrollToTopWithSmoothScroll } from "@/src/features/smooth-scroll/smooth-scroll.controller";
+import { usePrefersReducedMotion } from "@/src/features/smooth-scroll/use-prefers-reduced-motion";
 
 interface BackToTopProps {
   progress: MotionValue<number>;
@@ -11,9 +13,11 @@ interface BackToTopProps {
 
 // FIX: CIRCULAR PROGRESS BACK TO TOP BUTTON
 export default function BackToTop({ progress, visible }: BackToTopProps) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const handleClick = () => {
+    if (scrollToTopWithSmoothScroll()) return;
+
     window.scrollTo({
       top: 0,
       behavior: prefersReducedMotion ? "auto" : "smooth",

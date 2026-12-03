@@ -37,7 +37,7 @@ export default function PolicyLayout({
             </div>
           </aside>
 
-          <main id="main-content" className="min-w-0">
+          <main className="min-w-0">
             <PolicyMobileNavigation items={tocItems} title={tocTitle} />
             {children}
           </main>

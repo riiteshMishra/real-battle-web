@@ -19,10 +19,20 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Lenis mounts only when NEXT_PUBLIC_SMOOTH_SCROLL_ENABLED is true. Its
+     own scroll loop must not compete with CSS smooth scrolling. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
+  }
+
+  [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   h1,

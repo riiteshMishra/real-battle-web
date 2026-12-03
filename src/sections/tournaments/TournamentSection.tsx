@@ -60,7 +60,7 @@ export default function TournamentSection({
     <section
       id="tournaments"
       aria-labelledby="tournaments-title"
-      className="snap-section section-space relative isolate overflow-hidden border-y border-border-subtle bg-surface"
+      className="section-space relative isolate overflow-hidden border-y border-border-subtle bg-surface"
     >
       <ParticleBackground preset="ambient" intensity={0.5} />
       <div className="pointer-events-none absolute inset-0 -z-20">

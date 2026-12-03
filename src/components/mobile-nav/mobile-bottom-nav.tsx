@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import { useSmoothScrollLock } from "@/src/features/smooth-scroll/smooth-scroll.hooks";
 import BottomNavItem from "./bottom-nav-item";
 import MoreButton from "./more-button";
 import MoreBottomSheet from "./more-bottom-sheet";
@@ -17,16 +18,15 @@ export default function MobileBottomNav() {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
 
+  useSmoothScrollLock(moreOpen);
+
   useEffect(() => {
     if (!moreOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMoreOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [moreOpen]);

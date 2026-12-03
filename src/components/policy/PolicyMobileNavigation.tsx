@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { focusPolicySection } from "./focus-section";
 
 interface PolicyTocItem {
   id: string;
@@ -19,6 +20,14 @@ export default function PolicyMobileNavigation({
   title,
 }: PolicyMobileNavigationProps) {
   const [open, setOpen] = useState(false);
+
+  const handleNavigate = (id: string) => {
+    setOpen(false);
+
+    // Closing the panel unmounts the clicked link, so focus would otherwise
+    // fall back to <body>. Move it to the destination section instead.
+    requestAnimationFrame(() => focusPolicySection(id));
+  };
 
   return (
     <div className="mb-6 lg:hidden">
@@ -50,7 +59,7 @@ export default function PolicyMobileNavigation({
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => setOpen(false)}
+                  onClick={() => handleNavigate(item.id)}
                   className="block rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-elevated hover:text-foreground"
                 >
                   {item.title}

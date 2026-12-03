@@ -17,7 +17,7 @@ export default function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="snap-section relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden"
     >
       <HeroBackground />
       <div className="hero-vignette pointer-events-none absolute inset-0 -z-10" />

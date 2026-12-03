@@ -24,6 +24,7 @@ export default function MoreBottomSheet({ open, links, meta, onClose }: MoreBott
       role="dialog"
       aria-modal="true"
       aria-label="More navigation"
+      data-lenis-prevent
       className="fixed inset-0 z-95 lg:hidden"
     >
       <button

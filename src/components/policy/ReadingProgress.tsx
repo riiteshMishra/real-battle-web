@@ -1,36 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, useScroll } from "framer-motion";
 
+/**
+ * Progress is driven by a MotionValue and applied as a transform. This keeps
+ * the bar off React's render path, so Lenis can emit scroll updates every frame
+ * without triggering a state update per frame.
+ */
 export default function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const update = () => {
-      const scrollTop = window.scrollY;
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const value = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
-      setProgress(Math.min(100, Math.max(0, value)));
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+  const { scrollYProgress } = useScroll();
 
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-60 h-1 bg-transparent pointer-events-none"
+      className="pointer-events-none fixed top-0 left-0 right-0 z-60 h-1 bg-transparent"
     >
-      <div
-        className="h-full bg-brand-fill transition-[width] duration-150"
-        style={{ width: `${progress}%` }}
+      <motion.div
+        className="h-full origin-left bg-brand-fill"
+        style={{ scaleX: scrollYProgress }}
       />
     </div>
   );

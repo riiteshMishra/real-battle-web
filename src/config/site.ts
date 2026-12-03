@@ -32,11 +32,11 @@ export const siteConfig = {
    * Only verified channels belong here. Empty strings are hidden automatically.
    */
   social: {
-    instagram: "",
-    youtube: "",
-    discord: "",
+    instagram: "https://www.instagram.com/realbattleofficial/",
+    youtube: "https://www.youtube.com/@real-battle-eSports",
+    discord: "https://discord.gg/realbattle",
     telegram: "",
-    whatsapp: "",
+    whatsapp: "https://whatsapp.com/channel/0029VaDummyRealBattle",
   },
 } as const;
 

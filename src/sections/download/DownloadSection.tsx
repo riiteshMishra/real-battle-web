@@ -25,13 +25,16 @@ export default function DownloadSection() {
     <section
       id="download"
       aria-labelledby="download-title"
-      className="snap-section section-space relative overflow-hidden border-y border-border-subtle"
+      className="section-space border-border-subtle relative overflow-hidden border-y"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-linear-to-br from-soft-blue-soft via-background to-brand-soft/70" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <div className="from-soft-blue-soft via-background to-brand-soft/70 absolute inset-0 bg-linear-to-br" />
         <div className="grid-backdrop absolute inset-0 opacity-25" />
-        <div className="glow-brand absolute top-1/2 left-1/2 size-[38rem] -translate-x-1/2 -translate-y-1/2 opacity-60" />
-        <div className="glow-success absolute -right-32 -bottom-40 size-[28rem] opacity-60" />
+        <div className="glow-brand absolute top-1/2 left-1/2 size-152 -translate-x-1/2 -translate-y-1/2 opacity-60" />
+        <div className="glow-success absolute -right-32 -bottom-40 size-112 opacity-60" />
       </div>
 
       <Container className="relative">
@@ -52,9 +55,9 @@ export default function DownloadSection() {
                 <span className="text-emphasis">In Your Pocket.</span>
               </h2>
 
-              <p className="mt-5 max-w-lg text-[15px] leading-7 text-muted-foreground">
-                Register for matches, get Room ID and password, check results aur
-                apna tournament history — sab kuch ek app mein.
+              <p className="text-muted-foreground mt-5 max-w-lg text-[15px] leading-7">
+                Register for matches, get Room ID and password, check results
+                aur apna tournament history — sab kuch ek app mein.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-start">
@@ -76,20 +79,20 @@ export default function DownloadSection() {
               <dl className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
                 {verifiedMeta.map((item) => (
                   <div key={item.label}>
-                    <dt className="text-[9px] font-bold tracking-[0.18em] text-dim uppercase">
+                    <dt className="text-dim text-[9px] font-bold tracking-[0.18em] uppercase">
                       {item.label}
                     </dt>
-                    <dd className="mt-1 text-[13px] font-semibold text-foreground">
+                    <dd className="text-foreground mt-1 text-[13px] font-semibold">
                       {item.value}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <p className="mt-6 flex items-start gap-2 text-[11px] leading-5 text-dim">
+              <p className="text-dim mt-6 flex items-start gap-2 text-[11px] leading-5">
                 <FiCheckCircle
                   aria-hidden="true"
-                  className="mt-0.5 size-3.5 shrink-0 text-success"
+                  className="text-success mt-0.5 size-3.5 shrink-0"
                 />
                 {hasAndroidDownload
                   ? "This is the official Real Battle build. Verify the source before installing."

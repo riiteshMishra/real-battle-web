@@ -9,7 +9,7 @@ const promises = ["18+ only", "Verified results", "Rules published upfront"];
 
 export default function FinalCtaSection() {
   return (
-    <section className="snap-section relative overflow-hidden border-t border-border-subtle">
+    <section className="relative overflow-hidden border-t border-border-subtle">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
         <div className="absolute inset-0 bg-linear-to-br from-soft-blue-soft via-background to-brand-soft/70" />
         <div className="glow-brand absolute -top-40 left-1/2 size-[34rem] -translate-x-1/2 opacity-70" />

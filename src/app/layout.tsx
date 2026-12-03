@@ -8,6 +8,7 @@ import ParticlesRoot from "@/src/components/effects/ParticlesRoot";
 import QueryProvider from "@/src/providers/QueryProvider";
 import { siteConfig } from "@/src/config/site";
 import ScrollProgressLoader from "@/src/components/scroll/ScrollProgressLoader";
+import SmoothScrollProvider from "@/src/features/smooth-scroll/smooth-scroll.provider";
 
 /* Final brand typography. Font files are self-hosted by Next.js at build
    time; the family assignment lives in one place — src/styles/tokens.css. */
@@ -160,14 +161,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <ParticlesRoot>
           <QueryProvider>
-            <Navbar />
-            <div
-              id="main-content"
-              tabIndex={-1}
-              className="outline-none pb-20 lg:pb-0"
-            >
-              {children}
-            </div>
+            <SmoothScrollProvider>
+              <Navbar />
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="outline-none pb-20 lg:pb-0"
+              >
+                {children}
+              </div>
+            </SmoothScrollProvider>
           </QueryProvider>
           </ParticlesRoot>
         </MotionProvider>
