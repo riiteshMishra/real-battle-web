@@ -3,6 +3,7 @@ import { Open_Sans, Roboto } from "next/font/google";
 import "@/src/styles/globals.css";
 import { Toaster } from "sonner";
 import Navbar from "@/src/components/layout/Navbar";
+import AnnouncementBanner from "@/src/components/announcement/AnnouncementBanner";
 import MotionProvider from "@/src/components/motion/MotionProvider";
 import ParticlesRoot from "@/src/components/effects/ParticlesRoot";
 import QueryProvider from "@/src/providers/QueryProvider";
@@ -162,6 +163,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ParticlesRoot>
           <QueryProvider>
             <SmoothScrollProvider>
+              <AnnouncementBanner />
               <Navbar />
               <div
                 id="main-content"
