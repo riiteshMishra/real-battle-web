@@ -17,11 +17,11 @@ export default function Logo({ className, compact = false }: LogoProps) {
     >
       <span className="border-brand/30 bg-brand-soft group-hover:border-brand relative flex size-9 items-center justify-center overflow-hidden rounded-xl border transition-colors">
         <Image
-          src="/icons/realbattle-192.png"
+          src="/real-battle.avif"
           alt="Real Battle"
-          width={24}
-          height={24}
-          className="size-6 object-contain"
+          width={28}
+          height={28}
+          className="size-8 object-contain"
           priority
         />
       </span>
