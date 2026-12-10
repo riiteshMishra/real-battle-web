@@ -6,6 +6,7 @@ import Reveal from "@/src/components/ui/Reveal";
 import ContactForm from "@/src/components/forms/ContactForm";
 import { siteConfig } from "@/src/config/site";
 import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { Toaster } from "sonner";
 import {
   FiAlertCircle,
   FiArrowRight,
@@ -80,6 +81,12 @@ const ContactPage = () => {
           { name: "Home", url: `${siteConfig.url}/` },
           { name: "Contact", url: `${siteConfig.url}/contact-us` },
         ]}
+      />
+      <Toaster
+        position="top-right"
+        theme="light"
+        richColors
+        className="select-none"
       />
       <main>
         <PageHero

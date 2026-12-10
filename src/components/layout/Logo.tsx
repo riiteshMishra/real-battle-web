@@ -26,14 +26,15 @@ export default function Logo({ className, compact = false }: LogoProps) {
       </span>
 
       {!compact && (
-        <span className="flex flex-col leading-none">
-          <span
-            className={cn(
-              "font-heading text-lg font-bold tracking-tight text-[#ff1414]",
-              className,
-            )}
-          >
-            Real Battle eSports
+        <span
+          className={cn("flex flex-col leading-none select-none", className)}
+        >
+          <span className="font-heading text-lg font-black tracking-tight text-slate-900 uppercase">
+            REAL <span className="text-[#ff1414]">BATTLE</span>
+          </span>
+          <span className="mt-0.5 flex items-center gap-1.5 text-[9px] font-extrabold tracking-[0.28em] text-[#ff1414] uppercase">
+            <span className="h-0.5 w-3 rounded-full bg-[#ff1414]" />
+            ESPORTS
           </span>
         </span>
       )}

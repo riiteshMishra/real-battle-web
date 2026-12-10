@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Open_Sans, Roboto } from "next/font/google";
 import "@/src/styles/globals.css";
-import { Toaster } from "sonner";
 import Navbar from "@/src/components/layout/Navbar";
 import AnnouncementBanner from "@/src/components/announcement/AnnouncementBanner";
 import MotionProvider from "@/src/components/motion/MotionProvider";
-import QueryProvider from "@/src/providers/QueryProvider";
 import { siteConfig } from "@/src/config/site";
 import ScrollProgressLoader from "@/src/components/scroll/ScrollProgressLoader";
 import SmoothScrollProvider from "@/src/features/smooth-scroll/smooth-scroll.provider";
@@ -151,27 +149,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
 
-        <Toaster
-          position="top-right"
-          theme="light"
-          richColors
-          className="select-none"
-        />
-
         <MotionProvider>
-          <QueryProvider>
-            <SmoothScrollProvider>
-              <AnnouncementBanner />
-              <Navbar />
-              <div
-                id="main-content"
-                tabIndex={-1}
-                className="pb-20 outline-none lg:pb-0"
-              >
-                {children}
-              </div>
-            </SmoothScrollProvider>
-          </QueryProvider>
+          <SmoothScrollProvider>
+            <AnnouncementBanner />
+            <Navbar />
+            <div
+              id="main-content"
+              tabIndex={-1}
+              className="pb-20 outline-none lg:pb-0"
+            >
+              {children}
+            </div>
+          </SmoothScrollProvider>
         </MotionProvider>
         {/* FIX: MOUNTED SCROLL PROGRESS AND BACK TO TOP */}
         <ScrollProgressLoader />

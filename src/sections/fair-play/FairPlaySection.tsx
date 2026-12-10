@@ -66,6 +66,7 @@ export default function FairPlaySection() {
                 alt="Hayato character artwork on Real Battle"
                 width={720}
                 height={1080}
+                sizes="(max-width: 639px) 320px, 384px"
                 draggable={false}
                 className="pointer-events-none h-auto w-full rounded-2xl object-contain select-none [-webkit-touch-callout:none]"
               />

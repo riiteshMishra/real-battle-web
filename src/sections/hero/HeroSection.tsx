@@ -3,7 +3,6 @@ import HeroBackground from "@/src/sections/hero/HeroBackground";
 import HeroContent from "@/src/sections/hero/HeroContent";
 import HeroActions from "@/src/sections/hero/HeroActions";
 import HeroVisual from "@/src/sections/hero/HeroVisual";
-import Reveal from "@/src/components/ui/Reveal";
 import dynamic from "next/dynamic";
 import ParallaxVisual from "@/src/components/motion/ParallaxVisual";
 import "./hero.css";
@@ -47,9 +46,7 @@ export default function HeroSection() {
           </div>
 
           <ParallaxVisual className="relative mx-auto w-full max-w-lg lg:max-w-none">
-            <Reveal delay={180}>
-              <HeroVisual />
-            </Reveal>
+            <HeroVisual />
           </ParallaxVisual>
         </div>
       </div>

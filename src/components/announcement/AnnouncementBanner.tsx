@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
   ChevronLeft,
@@ -88,13 +87,29 @@ const AnnouncementBanner = () => {
   const [isOpen, setIsOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const { data, isPending, isError } = useQuery({
-    queryKey: ["announcements", "public"],
-    queryFn: getPublicAnnouncements,
-    staleTime: 60_000,
-    retry: 1,
-  });
+  const [data, setData] = useState<PublicAnnouncement[] | undefined>();
+  const [isError, setIsError] = useState(false);
 
+  useEffect(() => {
+    let active = true;
+
+    getPublicAnnouncements()
+      .then((items) => {
+        if (active) setData(items);
+      })
+      .catch(() => {
+        if (active) {
+          setData([]);
+          setIsError(true);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const isPending = data === undefined;
   const announcements = useMemo(() => data ?? [], [data]);
 
   useEffect(() => {
