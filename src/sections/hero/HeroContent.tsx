@@ -24,22 +24,24 @@ const highlights = [
 export default function HeroContent() {
   return (
     <>
-      <h1
-        id="hero-title"
-        className="text-foreground text-center text-[clamp(2.75rem,5.5vw,5.1rem)] leading-[0.95] font-bold tracking-tighter sm:text-start"
-      >
-        <span className="block">Real Battle</span>
-        <span className="inline-block text-[#fb3e0f]">Free Fire eSports</span>
-      </h1>
-      <p className="mt-3 text-[10px] font-bold tracking-[0.26em] text-black uppercase">
-        No Luck. Sirf Pure Skill Ki Jeet...........
-      </p>
+      <div className="max-sm:rounded-2xl max-sm:border max-sm:border-white/70 max-sm:bg-white/82 max-sm:p-4 max-sm:shadow-sm max-sm:backdrop-blur-md">
+        <h1
+          id="hero-title"
+          className="text-foreground text-center text-[clamp(2.75rem,5.5vw,5.1rem)] leading-[0.95] font-bold tracking-tighter sm:text-start"
+        >
+          <span className="block">Real Battle</span>
+          <span className="inline-block text-[#fb3e0f]">Free Fire eSports</span>
+        </h1>
+        <p className="mt-3 text-[10px] font-bold tracking-[0.26em] text-black uppercase max-sm:text-slate-900">
+          NO LUCK. SIRF PURE SKILL KI JEET.
+        </p>
 
-      <p className="text-muted-foreground mt-4 max-w-xl text-justify text-[15px] leading-[1.75] sm:text-[15px]">
-        Free Fire Solo, Squad aur Clash Squad tournaments — ab ek hi verified
-        arena mein. Match se pehle Room ID &amp; Password seedha app mein,
-        anti-cheat monitoring, aur har kill-rank ka transparent reward.
-      </p>
+        <p className="text-muted-foreground mt-4 max-w-xl text-justify text-[15px] leading-[1.75] max-sm:font-medium max-sm:text-slate-800 sm:text-[15px]">
+          Free Fire Solo, Squad aur Clash Squad tournaments — ab ek hi verified
+          arena mein. Match se pehle Room ID &amp; Password seedha app mein,
+          anti-cheat monitoring, aur har kill-rank ka transparent reward.
+        </p>
+      </div>
 
       <ul className="mt-8 flex max-w-xl flex-wrap gap-2">
         {highlights.map((item) => {
