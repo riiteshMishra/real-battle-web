@@ -4,7 +4,12 @@ import { FiArrowRight } from "react-icons/fi";
 import { motion } from "framer-motion";
 import ButtonLink from "@/src/components/ui/ButtonLink";
 import DownloadButton from "@/src/components/ui/DownloadButton";
-import { buttonHover, buttonTap, fadeUp, staggerContainer } from "@/src/lib/motion";
+import {
+  buttonHover,
+  buttonTap,
+  fadeUp,
+  staggerContainer,
+} from "@/src/lib/motion";
 
 export default function HeroActions() {
   return (
@@ -22,7 +27,7 @@ export default function HeroActions() {
       >
         <ButtonLink
           href="/tournaments"
-          className="w-full justify-center px-8 sm:min-w-[14rem]"
+          className="w-full justify-center px-8 sm:min-w-56"
           icon={
             <FiArrowRight
               aria-hidden="true"
@@ -38,7 +43,7 @@ export default function HeroActions() {
         variants={fadeUp}
         whileHover={buttonHover}
         whileTap={buttonTap}
-        className="w-full sm:w-auto sm:[&>div>a]:min-w-[14rem] [&>div>a]:px-8"
+        className="w-full sm:w-auto [&>div>a]:px-8 sm:[&>div>a]:min-w-56"
       >
         <DownloadButton
           variant="secondary"

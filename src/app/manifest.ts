@@ -12,7 +12,7 @@ const manifest = (): MetadataRoute.Manifest => ({
   lang: "en-IN",
   icons: [
     {
-      src: "/realbattle.svg",
+      src: "/real-battle-logo.avif",
       sizes: "any",
       type: "image/svg+xml",
       purpose: "any",

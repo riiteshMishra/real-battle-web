@@ -115,7 +115,7 @@ const structuredData = {
       name: siteConfig.name,
       url: siteConfig.url,
       email: siteConfig.email,
-      logo: `${siteConfig.url}/realbattle.svg`,
+      logo: `${siteConfig.url}/real-battle-logo.avif`,
     },
     {
       "@type": "WebSite",
@@ -161,23 +161,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <MotionProvider>
           <ParticlesRoot>
-          <QueryProvider>
-            <SmoothScrollProvider>
-              <AnnouncementBanner />
-              <Navbar />
-              <div
-                id="main-content"
-                tabIndex={-1}
-                className="outline-none pb-20 lg:pb-0"
-              >
-                {children}
-              </div>
-            </SmoothScrollProvider>
-          </QueryProvider>
+            <QueryProvider>
+              <SmoothScrollProvider>
+                <AnnouncementBanner />
+                <Navbar />
+                <div
+                  id="main-content"
+                  tabIndex={-1}
+                  className="pb-20 outline-none lg:pb-0"
+                >
+                  {children}
+                </div>
+              </SmoothScrollProvider>
+            </QueryProvider>
           </ParticlesRoot>
         </MotionProvider>
-      {/* FIX: MOUNTED SCROLL PROGRESS AND BACK TO TOP */}
-      <ScrollProgressLoader />
+        {/* FIX: MOUNTED SCROLL PROGRESS AND BACK TO TOP */}
+        <ScrollProgressLoader />
       </body>
     </html>
   );
