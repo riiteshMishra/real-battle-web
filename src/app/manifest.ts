@@ -12,12 +12,6 @@ const manifest = (): MetadataRoute.Manifest => ({
   lang: "en-IN",
   icons: [
     {
-      src: "/real-battle-logo.avif",
-      sizes: "any",
-      type: "image/svg+xml",
-      purpose: "any",
-    },
-    {
       src: "/icons/realbattle-192.png",
       sizes: "192x192",
       type: "image/png",
@@ -30,7 +24,7 @@ const manifest = (): MetadataRoute.Manifest => ({
       purpose: "any",
     },
     {
-      src: "/icons/realbattle-512.png",
+      src: "/icons/realbattle-maskable-512.png",
       sizes: "512x512",
       type: "image/png",
       purpose: "maskable",

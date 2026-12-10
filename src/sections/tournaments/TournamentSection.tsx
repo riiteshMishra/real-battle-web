@@ -1,60 +1,27 @@
-"use client";
-
-import { useQuery } from "@tanstack/react-query";
 import { FiArrowRight } from "react-icons/fi";
 import { getTournaments } from "@/src/services/tournaments";
 import ButtonLink from "@/src/components/ui/ButtonLink";
 import ParticleBackground from "@/src/components/effects/ParticleBackground";
 import Container from "@/src/components/ui/Container";
 import SectionHeading from "@/src/components/ui/SectionHeading";
-import { EmptyState, ErrorState } from "@/src/components/ui/States";
-import TournamentFilters from "@/src/sections/tournaments/TournamentFilters";
+import TournamentBoard from "@/src/sections/tournaments/TournamentBoard";
 import TournamentDemoNotice from "@/src/sections/tournaments/TournamentDemoNotice";
-import TournamentGrid from "@/src/sections/tournaments/TournamentGrid";
-import { useTournamentFilters } from "@/src/hooks/useTournamentFilters";
 
 interface TournamentSectionProps {
   variant?: "home" | "page";
 }
 
-function GridSkeleton() {
-  return (
-    <div
-      aria-live="polite"
-      aria-busy="true"
-      className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3"
-    >
-      <span className="sr-only">Loading tournaments</span>
-      {Array.from({ length: 3 }).map((_, index) => (
-        <div
-          key={index}
-          className="h-[27rem] animate-pulse rounded-3xl border border-border-subtle bg-card"
-        />
-      ))}
-    </div>
-  );
-}
-
-export default function TournamentSection({
+/**
+ * Server component: tournaments are fetched here (real API with labelled
+ * demo fallback — see services/tournaments) and rendered into the initial
+ * HTML. Only filtering/pagination lives in the client `TournamentBoard`
+ * island, so crawlers never see a loading skeleton.
+ */
+export default async function TournamentSection({
   variant = "home",
 }: TournamentSectionProps) {
   const initialVisible = variant === "home" ? 6 : 9;
-
-  const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["tournaments"],
-    queryFn: getTournaments,
-    staleTime: 60_000,
-    retry: 1,
-  });
-
-  const {
-    filter,
-    selectFilter,
-    visibleItems,
-    total,
-    hasMore,
-    loadMore,
-  } = useTournamentFilters(data?.items, initialVisible);
+  const data = await getTournaments();
 
   return (
     <section
@@ -64,7 +31,7 @@ export default function TournamentSection({
     >
       <ParticleBackground preset="ambient" intensity={0.5} />
       <div className="pointer-events-none absolute inset-0 -z-20">
-        <div className="glow-brand absolute top-0 left-1/3 size-[32rem] opacity-50" />
+        <div className="glow-brand absolute top-0 left-1/3 size-128 opacity-50" />
       </div>
 
       <Container className="relative">
@@ -110,74 +77,13 @@ export default function TournamentSection({
           </div>
         )}
 
-        <div className="mt-8">
-          <TournamentFilters value={filter} onChange={selectFilter} />
-        </div>
+        {data.isDemo && data.note && <TournamentDemoNotice note={data.note} />}
 
-        {data?.isDemo && data.note && (
-          <TournamentDemoNotice note={data.note} />
-        )}
-
-        {isLoading && <GridSkeleton />}
-
-        {isError && (
-          <div className="mt-8">
-            <ErrorState
-              title="The tournament board could not load."
-              description="Check your connection and try again."
-              action={
-                <button
-                  type="button"
-                  onClick={() => refetch()}
-                  className="cursor-pointer rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-elevated"
-                >
-                  Retry
-                </button>
-              }
-            />
-          </div>
-        )}
-
-        {!isLoading && !isError && total === 0 && (
-          <div className="mt-8">
-            <EmptyState
-              title="No matches in this filter right now."
-              description="Try another format, or check back closer to the next schedule."
-              action={
-                <button
-                  type="button"
-                  onClick={() => selectFilter("all")}
-                  className="cursor-pointer rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-elevated"
-                >
-                  Show all matches
-                </button>
-              }
-            />
-          </div>
-        )}
-
-        {!isLoading && !isError && visibleItems.length > 0 && (
-          <>
-            <TournamentGrid tournaments={visibleItems} isDemo={data?.isDemo} />
-
-            <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-xs text-dim">
-                Showing {visibleItems.length} of {total} matches
-              </p>
-
-              {hasMore && (
-                <button
-                  type="button"
-                  onClick={loadMore}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-dim hover:bg-elevated"
-                >
-                  Load more matches
-                  <FiArrowRight aria-hidden="true" className="size-4" />
-                </button>
-              )}
-            </div>
-          </>
-        )}
+        <TournamentBoard
+          items={data.items}
+          isDemo={data.isDemo}
+          initialVisible={initialVisible}
+        />
       </Container>
     </section>
   );

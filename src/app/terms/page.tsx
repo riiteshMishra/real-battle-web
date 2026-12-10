@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import TermsPage from "./components/TermsPage";
 
 export const metadata: Metadata = {
@@ -42,5 +44,15 @@ export const metadata: Metadata = {
 };
 
 export default function TermsRoute() {
-  return <TermsPage />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          { name: "Terms of Service", url: `${siteConfig.url}/terms` },
+        ]}
+      />
+      <TermsPage />
+    </>
+  );
 }

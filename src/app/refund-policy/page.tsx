@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import RefundPage from "./components/RefundPage";
 
 export const metadata: Metadata = {
@@ -39,7 +41,17 @@ export const metadata: Metadata = {
 };
 
 const Page = () => {
-  return <RefundPage />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          { name: "Refund Policy", url: `${siteConfig.url}/refund-policy` },
+        ]}
+      />
+      <RefundPage />
+    </>
+  );
 };
 
 export default Page;

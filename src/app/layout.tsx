@@ -5,7 +5,6 @@ import { Toaster } from "sonner";
 import Navbar from "@/src/components/layout/Navbar";
 import AnnouncementBanner from "@/src/components/announcement/AnnouncementBanner";
 import MotionProvider from "@/src/components/motion/MotionProvider";
-import ParticlesRoot from "@/src/components/effects/ParticlesRoot";
 import QueryProvider from "@/src/providers/QueryProvider";
 import { siteConfig } from "@/src/config/site";
 import ScrollProgressLoader from "@/src/components/scroll/ScrollProgressLoader";
@@ -56,12 +55,11 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   category: "gaming",
 
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical here: "/" lives only in src/app/page.tsx. A root canonical
+  // would be inherited by any future page that forgets its own.
 
   icons: {
-    icon: "/icon.ico",
+    icon: "/favicon.ico",
     apple: "/apple-icon.png",
   },
 
@@ -115,7 +113,8 @@ const structuredData = {
       name: siteConfig.name,
       url: siteConfig.url,
       email: siteConfig.email,
-      logo: `${siteConfig.url}/real-battle-logo.avif`,
+      logo: `${siteConfig.url}/icons/realbattle-512.png`,
+      areaServed: "IN",
     },
     {
       "@type": "WebSite",
@@ -160,21 +159,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
 
         <MotionProvider>
-          <ParticlesRoot>
-            <QueryProvider>
-              <SmoothScrollProvider>
-                <AnnouncementBanner />
-                <Navbar />
-                <div
-                  id="main-content"
-                  tabIndex={-1}
-                  className="pb-20 outline-none lg:pb-0"
-                >
-                  {children}
-                </div>
-              </SmoothScrollProvider>
-            </QueryProvider>
-          </ParticlesRoot>
+          <QueryProvider>
+            <SmoothScrollProvider>
+              <AnnouncementBanner />
+              <Navbar />
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="pb-20 outline-none lg:pb-0"
+              >
+                {children}
+              </div>
+            </SmoothScrollProvider>
+          </QueryProvider>
         </MotionProvider>
         {/* FIX: MOUNTED SCROLL PROGRESS AND BACK TO TOP */}
         <ScrollProgressLoader />

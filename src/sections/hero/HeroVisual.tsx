@@ -29,7 +29,7 @@ export default function HeroVisual() {
         {/* Animated Conic Shimmer inside Padding Frame */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[-50%] animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,var(--color-brand,#2563eb)_20%,transparent_40%,var(--color-success,#10b981)_65%,transparent_85%)] opacity-35 motion-reduce:animate-none"
+          className="pointer-events-none absolute -inset-1/2 animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,var(--color-brand,#2563eb)_20%,transparent_40%,var(--color-success,#10b981)_65%,transparent_85%)] opacity-35 motion-reduce:animate-none"
         />
 
         {/* Subtle Inner Frosted Bezel */}
@@ -46,7 +46,7 @@ export default function HeroVisual() {
             fill
             priority
             sizes="(max-width: 1024px) 92vw, 44vw"
-            className="object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.03]"
+            className="object-cover object-center transition-transform duration-700 ease-out hover:scale-103"
           />
         </div>
       </div>

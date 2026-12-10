@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description:
     "Real Battle is India's competitive Free Fire tournament platform. Join solo, squad and Clash Squad battles, get room details in the app, and track verified results.",
   alternates: {
-    canonical: "/",
+    canonical: "https://realbattle.in/",
   },
   openGraph: {
     images: ["/opengraph-image"],
@@ -60,9 +60,7 @@ const structuredData = {
   url: "https://realbattle.in/",
   inLanguage: "en-IN",
   isPartOf: {
-    "@type": "WebSite",
-    name: "Real Battle",
-    url: "https://realbattle.in",
+    "@id": "https://realbattle.in/#website",
   },
 };
 

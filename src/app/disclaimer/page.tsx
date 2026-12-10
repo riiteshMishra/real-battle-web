@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import DisclaimerRoute from "./components/DisclaimerRoute";
 
 export const metadata: Metadata = {
@@ -36,7 +38,17 @@ export const metadata: Metadata = {
 };
 
 const DisclaimerPage = () => {
-  return <DisclaimerRoute />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          { name: "Disclaimer", url: `${siteConfig.url}/disclaimer` },
+        ]}
+      />
+      <DisclaimerRoute />
+    </>
+  );
 };
 
 export default DisclaimerPage;

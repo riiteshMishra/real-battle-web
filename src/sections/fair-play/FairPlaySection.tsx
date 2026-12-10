@@ -6,10 +6,10 @@ import {
   FiSmartphone,
   FiUserCheck,
 } from "react-icons/fi";
-import { RiShieldCheckLine } from "react-icons/ri";
 import Container from "@/src/components/ui/Container";
 import Reveal from "@/src/components/ui/Reveal";
 import SectionHeading from "@/src/components/ui/SectionHeading";
+import Image from "next/image";
 
 const checks = [
   {
@@ -60,39 +60,15 @@ export default function FairPlaySection() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-16">
           <Reveal className="order-2 lg:order-1">
-            <div className="relative mx-auto aspect-square w-full max-w-sm">
-              <div className="absolute inset-0 rounded-full border border-border-subtle" />
-              <div className="absolute inset-8 rounded-full border border-dashed border-border-subtle" />
-              <div className="absolute inset-16 rounded-full border border-border-subtle" />
-              <div className="glow-success absolute inset-16 opacity-70" />
-
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="surface-elevated flex size-40 flex-col items-center justify-center rounded-[2rem] text-center sm:size-48">
-                  <RiShieldCheckLine
-                    aria-hidden="true"
-                    className="size-12 text-success"
-                  />
-                  <p className="mt-3 font-heading text-sm font-semibold text-foreground">
-                    Fair play
-                  </p>
-                  <p className="mt-1 text-[10px] tracking-[0.18em] text-dim uppercase">
-                    By the rules
-                  </p>
-                </div>
-              </div>
-
-              {[
-                { label: "Verified results", className: "top-2 left-1/2 -translate-x-1/2" },
-                { label: "Evidence review", className: "bottom-4 left-0" },
-                { label: "Rule enforcement", className: "right-0 bottom-16" },
-              ].map((tag) => (
-                <span
-                  key={tag.label}
-                  className={`absolute ${tag.className} rounded-full border border-border bg-white px-3 py-1 text-[9px] font-bold tracking-[0.16em] text-blue-grey uppercase shadow-card`}
-                >
-                  {tag.label}
-                </span>
-              ))}
+            <div className="mx-auto w-full max-w-xs sm:max-w-sm">
+              <Image
+                src="/thumbnails/hayato.avif"
+                alt="Hayato character artwork on Real Battle"
+                width={720}
+                height={1080}
+                draggable={false}
+                className="pointer-events-none h-auto w-full rounded-2xl object-contain select-none [-webkit-touch-callout:none]"
+              />
             </div>
           </Reveal>
 
@@ -115,15 +91,15 @@ export default function FairPlaySection() {
 
                 return (
                   <div key={check.title} className="group flex h-full gap-3.5">
-                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card transition-colors group-hover:border-brand/40 group-hover:bg-brand-soft">
-                      <Icon aria-hidden="true" className="size-4 text-brand" />
+                    <span className="border-border bg-card group-hover:border-brand/40 group-hover:bg-brand-soft mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border transition-colors">
+                      <Icon aria-hidden="true" className="text-brand size-4" />
                     </span>
 
                     <div>
-                      <h3 className="text-[13px] font-semibold text-foreground">
+                      <h3 className="text-foreground text-[13px] font-semibold">
                         {check.title}
                       </h3>
-                      <p className="mt-1.5 text-[12px] leading-5 text-muted-foreground">
+                      <p className="text-muted-foreground mt-1.5 text-[12px] leading-5">
                         {check.description}
                       </p>
                     </div>
@@ -133,8 +109,10 @@ export default function FairPlaySection() {
             </Reveal>
 
             <Reveal delay={120}>
-              <p className="mt-8 rounded-xl border border-border-subtle bg-card px-4 py-3 text-[11px] leading-5 text-dim">
-                Real Battle hardware-level anti-cheat, HWID locking ya 100% cheat prevention ka claim nahi karta. Enforcement published rules aur har match ke available evidence par based hota hai.
+              <p className="border-border-subtle bg-card text-dim mt-8 rounded-xl border px-4 py-3 text-[11px] leading-5">
+                Real Battle hardware-level anti-cheat, HWID locking ya 100%
+                cheat prevention ka claim nahi karta. Enforcement published
+                rules aur har match ke available evidence par based hota hai.
               </p>
             </Reveal>
           </div>

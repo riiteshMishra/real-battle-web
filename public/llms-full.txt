@@ -1,0 +1,115 @@
+# Real Battle — Full AI Reference
+
+Last reviewed: 2026-12-10
+Canonical host: https://realbattle.in
+Language: en-IN
+Region: India
+Schedules: IST (Asia/Kolkata)
+Currency: INR (₹)
+
+## What Real Battle Is
+
+Real Battle is a competitive Free Fire tournament platform for players in India. It publishes tournament formats, entry fees and reward terms before registration. Results are checked against match proof before rewards are released.
+
+The website supports Solo Battle Royale, Squad Classic, Clash Squad 4v4 and free-entry practice scrims. The Android app is where players register, receive Room ID and password details, and track results and tournament history.
+
+## Rewards & Payments
+
+Entry fees, prize pools, per-kill rewards and Booyah bonuses are displayed in INR (₹). Reward eligibility depends on the published tournament rules, player performance and result verification. Withdrawals are handled in the app through supported payment rails; UPI may be available where eligible. Real Battle does not guarantee winnings.
+
+## Fair Play
+
+Hacks, scripts, modified game clients, unauthorised third-party tools, account sharing, collusion and match manipulation are prohibited. Violations may lead to disqualification, reward cancellation, suspension or account termination. Real Battle does not claim hardware-level anti-cheat or 100% cheat prevention; enforcement follows the published tournament and fair-play rules.
+
+## Android App
+
+Official download page: https://realbattle.in/download
+
+Only realbattle.in is treated as an official download source. Real Battle does not distribute builds through third-party APK mirrors. The signed APK link, version, file size and checksum are published only after the production build is verified.
+
+## Page Reference
+
+### Homepage
+https://realbattle.in/
+Competitive Free Fire tournaments for Indian players, with Solo, Squad and Clash Squad formats, room-detail delivery in the app, and verified results.
+
+### Tournaments
+https://realbattle.in/tournaments
+Tournament board with filters for Solo Battle Royale, Squad Classic, Clash Squad 4v4 and free-entry scrims. Cards show map, schedule, entry fee, prize pool, per-kill value and slot progress. Cards may use labelled sample data until the verified feed is connected.
+
+### Tournament Details
+https://realbattle.in/tournaments
+Detail pages exist only for real tournaments from the verified feed, under the `/tournaments/<slug>` path. Each page shows format, map, schedule, entry fee, prize pool, per-kill and Booyah values, slot status and registration guidance.
+
+### Download
+https://realbattle.in/download
+Android installation guide, APK verification status, safety notes and the official download source policy.
+
+### FAQ
+https://realbattle.in/faq
+Answers about tournaments, room details, result verification, rewards, withdrawals, eligibility and support.
+
+### About
+https://realbattle.in/about
+Who Real Battle is for and the principles behind rules-first registration, result checks, dispute windows and fair participation.
+
+### Contact
+https://realbattle.in/contact-us
+Support contact form and official support email.
+
+### Tournament Rules
+https://realbattle.in/tournament-rules
+Eligibility, registration, room rules, match conduct, scoring, verification, disputes and rewards.
+
+### Player Responsibilities
+https://realbattle.in/player-responsibilities
+Player duties around accounts, fair play, room privacy, communication, match participation and reporting.
+
+### Privacy Policy
+https://realbattle.in/privacy-policy
+How personal information is collected, used, stored and protected.
+
+### Terms of Service
+https://realbattle.in/terms
+Platform, account, payment, tournament, fair-play, prize and liability terms.
+
+### Refund Policy
+https://realbattle.in/refund-policy
+Refund eligibility, tournament cancellations, postponements and payment issues.
+
+### Cookie Policy
+https://realbattle.in/cookies
+How essential cookies support authentication, sessions and account access.
+
+### Disclaimer
+https://realbattle.in/disclaimer
+Limits on gaming content, third-party services, availability and responsibility.
+
+## Concise Q&A
+
+### What is Real Battle?
+Real Battle is a competitive Free Fire tournament platform for players in India, offering Solo Battle Royale, Squad Classic, Clash Squad 4v4 and free-entry scrims with published rules and verified results.
+
+### Which Free Fire modes are supported?
+The current public formats are Solo Battle Royale, Squad Classic, Clash Squad 4v4 and free-entry practice scrims.
+
+### How are rewards paid?
+Prize pools and per-kill rewards are shown in INR (₹). Withdrawals are handled in the app through supported payment rails, which may include UPI where eligible. Rewards are subject to rules, performance and verification.
+
+### What is the fair-play policy?
+Cheating, hacks, modified clients, unauthorised tools, account sharing, collusion and match manipulation are prohibited. Penalties can include disqualification, reward cancellation, suspension or termination.
+
+### How do I download the Android app?
+Use https://realbattle.in/download. Only realbattle.in is an official source; third-party APK mirrors are not endorsed.
+
+### Who is Real Battle for?
+Players in India aged 18 or above unless a specific tournament states otherwise. Participation must be lawful in the player's location.
+
+### How do I contact support?
+Email realbattleofficial@gmail.com or use https://realbattle.in/contact-us.
+
+## Source Notes
+
+- Tournament cards may be demo/sample data until the verified tournament API is connected.
+- No player-count, payout-total or rating claims should be treated as live unless a page explicitly publishes them.
+- Canonical URLs use the apex host https://realbattle.in.

@@ -12,8 +12,8 @@ export default function FinalCtaSection() {
     <section className="relative overflow-hidden border-t border-border-subtle">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
         <div className="absolute inset-0 bg-linear-to-br from-soft-blue-soft via-background to-brand-soft/70" />
-        <div className="glow-brand absolute -top-40 left-1/2 size-[34rem] -translate-x-1/2 opacity-70" />
-        <div className="glow-success absolute -right-32 -bottom-40 size-[28rem] opacity-70" />
+        <div className="glow-brand absolute -top-40 left-1/2 size-136 -translate-x-1/2 opacity-70" />
+        <div className="glow-success absolute -right-32 -bottom-40 size-112 opacity-70" />
         <div className="grid-backdrop absolute inset-0 opacity-25" />
       </div>
 

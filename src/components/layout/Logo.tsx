@@ -18,11 +18,10 @@ export default function Logo({ className, compact = false }: LogoProps) {
       <span className="border-brand/30 bg-brand-soft group-hover:border-brand relative flex size-9 items-center justify-center overflow-hidden rounded-xl border transition-colors">
         <Image
           src="/real-battle.avif"
-          alt="Real Battle"
+          alt=""
           width={28}
           height={28}
           className="size-8 object-contain"
-          priority
         />
       </span>
 
@@ -30,11 +29,11 @@ export default function Logo({ className, compact = false }: LogoProps) {
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              "font-heading text-foreground text-lg font-bold tracking-tight",
+              "font-heading text-lg font-bold tracking-tight text-[#ff1414]",
               className,
             )}
           >
-            REAL BATTLE
+            Real Battle eSports
           </span>
         </span>
       )}

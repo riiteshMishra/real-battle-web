@@ -1,13 +1,26 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazy, Suspense, useSyncExternalStore } from "react";
 
-// FIX: CLIENT-ONLY LOADER KEEPS SCROLL PROGRESS OUT OF SSR AND INITIAL BUNDLE
-const ScrollProgress = dynamic(
-  () => import("./ScrollProgress"),
-  { ssr: false },
-);
+// Lazy-loaded after mount to keep scroll progress out of the initial bundle.
+// Mount-gating (instead of `dynamic(..., { ssr: false })`) avoids a
+// CSR-bailout placeholder in server-rendered HTML.
+const ScrollProgress = lazy(() => import("./ScrollProgress"));
+
+const emptySubscribe = () => () => {};
 
 export default function ScrollProgressLoader() {
-  return <ScrollProgress />;
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+
+  if (!mounted) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <ScrollProgress />
+    </Suspense>
+  );
 }

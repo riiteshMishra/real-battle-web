@@ -16,8 +16,8 @@ const NotFound = () => {
     <main className="relative isolate flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 grid-backdrop opacity-50" />
-        <div className="glow-brand absolute -top-40 left-1/2 size-[34rem] -translate-x-1/2 opacity-50" />
-        <div className="glow-success absolute -right-32 -bottom-40 size-[26rem] opacity-40" />
+        <div className="glow-brand absolute -top-40 left-1/2 size-136 -translate-x-1/2 opacity-50" />
+        <div className="glow-success absolute -right-32 -bottom-40 size-104 opacity-40" />
       </div>
 
       <div className="container-page py-20">

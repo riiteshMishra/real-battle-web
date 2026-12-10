@@ -10,10 +10,11 @@ import {
   type ParticlePreset,
 } from "@/src/components/effects/particle-presets";
 
-const Particles = dynamic(
-  () => import("@tsparticles/react").then((module) => module.Particles),
-  { ssr: false },
-);
+// Provider + <Particles> stay inside this lazy, client-only leaf so engine
+// loading can never affect the server-rendered page around it.
+const ParticlesEngine = dynamic(() => import("./ParticlesEngine"), {
+  ssr: false,
+});
 
 function subscribeToViewport(onChange: () => void) {
   const mobile = window.matchMedia("(max-width: 767px)");
@@ -85,7 +86,7 @@ function ParticleBackground({
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       {inView && (
-        <Particles
+        <ParticlesEngine
           id={id}
           options={options}
           particlesLoaded={onLoaded}

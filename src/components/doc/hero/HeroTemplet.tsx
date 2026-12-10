@@ -34,7 +34,7 @@ export default function HeroTemplet({
       {bgGlow ?? (
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="grid-backdrop absolute inset-0 opacity-40" />
-          <div className="glow-brand absolute -top-32 -left-24 size-[30rem] opacity-70" />
+          <div className="glow-brand absolute -top-32 -left-24 size-120 opacity-70" />
         </div>
       )}
 

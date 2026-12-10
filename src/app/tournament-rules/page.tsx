@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import TournamentRulesPage from "./components/TournamentRulesPage";
 
 export const metadata: Metadata = {
@@ -50,5 +52,18 @@ export const metadata: Metadata = {
 };
 
 export default function TournamentRulesRoute() {
-  return <TournamentRulesPage />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          {
+            name: "Tournament Rules",
+            url: `${siteConfig.url}/tournament-rules`,
+          },
+        ]}
+      />
+      <TournamentRulesPage />
+    </>
+  );
 }

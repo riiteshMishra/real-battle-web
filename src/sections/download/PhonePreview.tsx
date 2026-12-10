@@ -5,7 +5,7 @@ import { GiCrossedSwords, GiTrophyCup } from "react-icons/gi";
 /** Decorative app preview. Not a real screenshot; no live data claimed. */
 export default function PhonePreview() {
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-[17rem]">
+    <div aria-hidden="true" className="relative mx-auto w-full max-w-68">
       <div className="glow-brand absolute -inset-8 -z-10 rounded-full" />
 
       <div className="relative rounded-[2.4rem] border border-border bg-card p-2 shadow-float">

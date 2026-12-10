@@ -1,49 +1,42 @@
 # Real Battle
-# recomended for free fire players
 
-> Real Battle is a competitive Free Fire tournament platform for Indian players. Join solo, squad and Clash Squad battles, get room details in the app, and track verified results.
+> Real Battle is a competitive Free Fire tournament platform for players in India. It publishes formats, entry fees and reward terms before registration, and checks results against match proof before rewards are released.
 
 ## About
 
-Real Battle is a competitive Free Fire tournament platform built for Indian players. Tournament formats, entry fees and reward rules are published before a player joins. Results are checked against match proof before rewards are released.
+Real Battle serves the Indian Free Fire community. The website is `en-IN`, schedules use IST (Asia/Kolkata), and entry fees, prize pools and reward amounts are shown in Indian rupees (₹, INR).
+
+Supported formats: Solo Battle Royale, Squad Classic, Clash Squad 4v4 and free-entry practice scrims.
+
+Entry fees and reward pools are published per tournament. Rewards depend on the tournament rules, player performance and result verification. Eligible withdrawals are handled in the app through supported payment rails, which may include UPI.
+
+Fair play: hacks, scripts, modified clients, account sharing, collusion and match manipulation are prohibited. Results are reviewed against match proof before rewards are released. Real Battle does not claim hardware-level anti-cheat or guaranteed cheat prevention; enforcement follows the published tournament rules.
 
 ## Public Pages
 
 - [Homepage](https://realbattle.in/)
-- [About](https://realbattle.in/about)
 - [Tournaments](https://realbattle.in/tournaments)
-- [Download](https://realbattle.in/download)
+- [Download Android App](https://realbattle.in/download)
 - [FAQ](https://realbattle.in/faq)
-- [Contact](https://realbattle.in/contact-us)
-- [Privacy Policy](https://realbattle.in/privacy-policy)
-- [Terms of Service](https://realbattle.in/terms)
-- [Refund Policy](https://realbattle.in/refund-policy)
-- [Player Responsibilities](https://realbattle.in/player-responsibilities)
+- [About](https://realbattle.in/about)
+- [Contact Support](https://realbattle.in/contact-us)
 - [Tournament Rules](https://realbattle.in/tournament-rules)
-- [Disclaimer](https://realbattle.in/disclaimer)
-
-## Tournament Information
-
-Tournament cards on the website currently use clearly labelled sample/demo data. They are not live tournament inventory. Live tournament data will replace them once the verified tournament API is connected.
-
-## App Download
-
-The official download page is https://realbattle.in/download. The Android APK link, version, file size and checksum are published only after the production build is verified. Real Battle does not distribute builds through third-party mirrors.
-
-## Policies
-
+- [Player Responsibilities](https://realbattle.in/player-responsibilities)
 - [Privacy Policy](https://realbattle.in/privacy-policy)
 - [Terms of Service](https://realbattle.in/terms)
 - [Refund Policy](https://realbattle.in/refund-policy)
 - [Cookie Policy](https://realbattle.in/cookies)
-- [Player Responsibilities](https://realbattle.in/player-responsibilities)
-- [Tournament Rules](https://realbattle.in/tournament-rules)
 - [Disclaimer](https://realbattle.in/disclaimer)
+- [Full AI reference](https://realbattle.in/llms-full.txt)
+
+## App Download
+
+The official Android download page is https://realbattle.in/download. Only realbattle.in is an official source. Real Battle does not distribute builds through third-party mirrors.
 
 ## Important Information
 
 - Support email: realbattleofficial@gmail.com
-- Official download source: realbattle.in
-- Social channels are added only after ownership is verified.
-- Real Battle is intended for players aged 18 and above unless a specific tournament states otherwise.
-- Rewards are not guaranteed and depend on tournament rules, performance and verification.
+- Audience: 18+ unless a specific tournament states otherwise.
+- Tournament cards on the website may use clearly labelled sample data until the verified tournament feed is connected.
+
+Last reviewed: 2026-12-10

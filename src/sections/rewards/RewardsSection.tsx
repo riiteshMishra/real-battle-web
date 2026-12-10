@@ -54,7 +54,7 @@ export default function RewardsSection() {
       className="section-space relative overflow-hidden border-y border-border-subtle bg-surface"
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="glow-success absolute -top-24 right-1/4 size-[30rem] opacity-70" />
+        <div className="glow-success absolute -top-24 right-1/4 size-120 opacity-70" />
       </div>
 
       <Container className="relative">

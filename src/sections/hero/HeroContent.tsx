@@ -45,7 +45,7 @@ export default function HeroContent() {
             initial={false}
           />
         </h1>
-        <p className="mt-3 text-[10px] font-bold tracking-[0.26em] text-[#000000] uppercase">
+        <p className="mt-3 text-[10px] font-bold tracking-[0.26em] text-black uppercase">
           No Luck. Sirf Pure Skill Ki Jeet...........
         </p>
       </Reveal>

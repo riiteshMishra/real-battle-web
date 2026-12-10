@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import CookiesPage from "./components/CookiesPage";
 
 export const metadata: Metadata = {
@@ -36,7 +38,17 @@ export const metadata: Metadata = {
 };
 
 const CookiesRoute = () => {
-  return <CookiesPage />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          { name: "Cookie Policy", url: `${siteConfig.url}/cookies` },
+        ]}
+      />
+      <CookiesPage />
+    </>
+  );
 };
 
 export default CookiesRoute;

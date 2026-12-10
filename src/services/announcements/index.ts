@@ -1,2 +1,2 @@
 export type { AnnouncementVariant, PublicAnnouncement } from "./types";
-export { getPublicAnnouncements } from "./public-api";
+export { getPublicAnnouncements } from "./client-api";

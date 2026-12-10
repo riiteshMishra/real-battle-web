@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import PlayerResponsibilitiesPage from "./components/PlayerResponsibilitiesPage";
 
 export const metadata: Metadata = {
@@ -50,5 +52,18 @@ export const metadata: Metadata = {
 };
 
 export default function PlayerResponsibilitiesRoute() {
-  return <PlayerResponsibilitiesPage />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          {
+            name: "Player Responsibilities",
+            url: `${siteConfig.url}/player-responsibilities`,
+          },
+        ]}
+      />
+      <PlayerResponsibilitiesPage />
+    </>
+  );
 }

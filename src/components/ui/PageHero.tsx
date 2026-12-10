@@ -27,7 +27,7 @@ export default function PageHero({
     >
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-backdrop absolute inset-0 opacity-50" />
-        <div className="glow-brand absolute -top-40 left-1/4 size-[34rem] -translate-x-1/2 opacity-80" />
+        <div className="glow-brand absolute -top-40 left-1/4 size-136 -translate-x-1/2 opacity-80" />
       </div>
 
       <div className="container-page py-16 sm:py-20 lg:py-24">

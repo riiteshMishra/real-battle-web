@@ -14,7 +14,7 @@ export default function MoreButton({ active, open, onOpen }: MoreButtonProps) {
         onClick={onOpen}
         aria-expanded={open}
         aria-controls="mobile-more-sheet"
-        className="flex min-h-[44px] w-full flex-col items-center justify-center gap-0.5 py-2 text-[10px] transition-colors"
+        className="flex min-h-11 w-full flex-col items-center justify-center gap-0.5 py-2 text-[10px] transition-colors"
       >
         <FiMoreHorizontal
           aria-hidden={true}

@@ -44,6 +44,34 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * TODO(env): NEXT_PUBLIC_ANDROID_APK_URL must point to the signed APK.
+ * The audit found a PNG icon URL in that variable, so an image URL is never
+ * advertised as an APK here.
+ */
+const apkUrl = process.env.NEXT_PUBLIC_ANDROID_APK_URL?.trim() ?? "";
+const isImageUrl = /\.(png|jpe?g|webp|avif|gif|svg)(?:[?#]|$)/i.test(apkUrl);
+const safeDownloadUrl =
+  apkUrl && !isImageUrl ? apkUrl : `${siteConfig.url}/download`;
+
+const mobileApplicationStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  name: "Real Battle",
+  operatingSystem: "Android",
+  applicationCategory: "GameApplication",
+  url: `${siteConfig.url}/download`,
+  downloadUrl: safeDownloadUrl,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "INR",
+  },
+  publisher: { "@id": `${siteConfig.url}/#organization` },
+  areaServed: "IN",
+  inLanguage: "en-IN",
+};
+
 const steps = [
   {
     title: "Download the APK",
@@ -106,6 +134,12 @@ const DownloadPage = () => {
           { name: "Home", url: `${siteConfig.url}/` },
           { name: "Download", url: `${siteConfig.url}/download` },
         ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(mobileApplicationStructuredData),
+        }}
       />
       <main>
         <PageHero

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/src/components/seo/BreadcrumbJsonLd";
+import { siteConfig } from "@/src/config/site";
 import { PrivacyPage } from "./components/PrivacyPage";
 
 export const metadata: Metadata = {
@@ -46,6 +48,16 @@ export const metadata: Metadata = {
 };
 
 const PrivacyRoute = () => {
-  return <PrivacyPage />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${siteConfig.url}/` },
+          { name: "Privacy Policy", url: `${siteConfig.url}/privacy-policy` },
+        ]}
+      />
+      <PrivacyPage />
+    </>
+  );
 };
 export default PrivacyRoute;
