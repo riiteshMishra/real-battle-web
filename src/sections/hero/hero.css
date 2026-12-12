@@ -1,9 +1,3 @@
-@keyframes frame-sheen {
-  0%,
-  65% {
-    transform: translateX(-140%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(240%) skewX(-20deg);
-  }
-}
+/* Hero section styles. The previously defined `frame-sheen` keyframes were
+   removed in Phase D: no rule or component referenced them (the static
+   `.card-sheen` border in components.css is unrelated and remains). */

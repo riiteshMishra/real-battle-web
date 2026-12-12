@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { GiTrophyCup } from "react-icons/gi";
+import PauseWhenOffscreen from "@/src/components/motion/PauseWhenOffscreen";
 
 const poster = "/real-battle-avatar.avif";
 
@@ -16,26 +17,27 @@ export default function HeroVisual() {
         aria-hidden="true"
         className="glow-blue absolute -inset-8 -z-10 rounded-full opacity-70"
       />
+      {/* Decorative corner shapes: larger screens only. */}
       <div
         aria-hidden="true"
-        className="border-soft-blue/80 absolute -top-6 -left-6 -z-10 size-32 rounded-[2.5rem] border border-dashed"
+        className="border-soft-blue/80 absolute -top-6 -left-6 -z-10 hidden size-32 rounded-[2.5rem] border border-dashed sm:block"
       />
       <div
         aria-hidden="true"
-        className="border-mint/80 absolute -right-4 -bottom-6 -z-10 size-24 rounded-3xl border bg-white/40"
+        className="border-mint/80 absolute -right-4 -bottom-6 -z-10 hidden size-24 rounded-3xl border bg-white/40 sm:block"
       />
 
       <div className="glass-panel relative overflow-hidden rounded-[2.2rem] p-2.5 sm:p-3">
-        {/* Animated Conic Shimmer inside Padding Frame */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-1/2 animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,var(--color-brand,#2563eb)_20%,transparent_40%,var(--color-success,#10b981)_65%,transparent_85%)] opacity-35 motion-reduce:animate-none"
+        {/* Animated Conic Shimmer inside Padding Frame. Hidden (not animated) below `sm` to cut mobile GPU/composite work; paused while offscreen via PauseWhenOffscreen; desktop animation unchanged while visible. */}
+        <PauseWhenOffscreen
+          ariaHidden
+          className="pointer-events-none absolute -inset-1/2 hidden bg-[conic-gradient(from_0deg,transparent_0%,var(--color-brand,#2563eb)_20%,transparent_40%,var(--color-success,#10b981)_65%,transparent_85%)] opacity-35 motion-reduce:animate-none sm:block sm:animate-[spin_9s_linear_infinite]"
         />
 
-        {/* Subtle Inner Frosted Bezel */}
+        {/* Subtle Inner Frosted Bezel. Backdrop blur only at `sm` and up. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0.5 rounded-[2.05rem] bg-white/55 backdrop-blur-md"
+          className="pointer-events-none absolute inset-0.5 rounded-[2.05rem] bg-white/55 sm:backdrop-blur-md"
         />
 
         {/* Image Container */}
@@ -45,15 +47,16 @@ export default function HeroVisual() {
             alt="Silver-haired tactical warrior from the Real Battle light-theme artwork"
             fill
             priority
-            sizes="(max-width: 1024px) 92vw, 44vw"
+            decoding="async"
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 512px, 44vw"
             className="object-cover object-center transition-transform duration-700 ease-out hover:scale-103"
           />
         </div>
       </div>
 
-      <div className="animate-float-soft glass-chip absolute -top-5 -right-3 hidden items-center gap-2.5 rounded-2xl px-4 py-3 motion-reduce:animate-none sm:flex">
+      <PauseWhenOffscreen className="animate-float-soft glass-chip absolute -top-5 -right-3 hidden items-center gap-2.5 rounded-2xl px-4 py-3 motion-reduce:animate-none sm:flex">
         <GiTrophyCup aria-hidden="true" className="text-success size-4" />
-      </div>
+      </PauseWhenOffscreen>
 
       <div className="glass-panel mt-5 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-2xl px-5 py-4 sm:px-6">
         <p className="text-brand text-[9px] font-bold tracking-[0.2em] uppercase">

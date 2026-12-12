@@ -86,7 +86,7 @@ export default function ContactForm() {
   return (
     <div
       id="support"
-      className="surface-card relative scroll-mt-28 overflow-hidden rounded-3xl p-6 backdrop-blur-xl sm:p-8"
+      className="surface-card relative scroll-mt-28 overflow-hidden rounded-3xl p-6 sm:p-8"
     >
       <div className="relative">
         <div className="mb-8">

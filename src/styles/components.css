@@ -90,6 +90,21 @@
   backdrop-filter: blur(14px) saturate(1.1);
 }
 
+/* Mobile: keep the glass look but avoid expensive blur over the hero image/layers. */
+@media (max-width: 639px) {
+  .glass-panel {
+    background: color-mix(in srgb, var(--card) 92%, white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-chip {
+    background: color-mix(in srgb, var(--card) 94%, white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Navigation underline. The header's hide/show entrance is handled by
    Framer Motion in Navbar.tsx. All motion respects reduced-motion. */
 .nav-link {
@@ -168,7 +183,10 @@
     opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  /* No permanent `will-change` here: the Framer Motion reveal path never
+     adds `.is-visible`, so the hint would promote every Reveal wrapper
+     (31 call sites) for the lifetime of the page. Browsers promote
+     transform/opacity animations during the animation itself. */
 }
 
 [data-reveal].is-visible {
@@ -205,6 +223,13 @@
 
 .animate-float-soft {
   animation: float-soft 6s ease-in-out infinite;
+}
+
+/* Applied by PauseWhenOffscreen (one shared IntersectionObserver) so
+   decorative infinite animations only run while on screen. */
+.animation-paused,
+.animation-paused * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

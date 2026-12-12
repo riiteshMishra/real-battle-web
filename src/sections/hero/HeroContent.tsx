@@ -24,7 +24,8 @@ const highlights = [
 export default function HeroContent() {
   return (
     <>
-      <div className="max-sm:rounded-2xl max-sm:border max-sm:border-white/70 max-sm:bg-white/82 max-sm:p-4 max-sm:shadow-sm max-sm:backdrop-blur-md">
+      {/* Mobile: opaque backing instead of backdrop blur over the hero artwork (cheaper paint, same layout). */}
+      <div className="max-sm:rounded-2xl max-sm:border max-sm:border-white/70 max-sm:bg-white/90 max-sm:p-4 max-sm:shadow-sm">
         <h1
           id="hero-title"
           className="text-foreground text-center text-[clamp(2.75rem,5.5vw,5.1rem)] leading-[0.95] font-bold tracking-tighter sm:text-start"

@@ -31,6 +31,14 @@ export default function MobileBottomNav() {
     };
   }, [moreOpen]);
 
+  // Match the Navbar mobile menu: browser back/forward closes the sheet
+  // (and releases its scroll lock) instead of leaving it over the new route.
+  useEffect(() => {
+    const onPopState = () => setMoreOpen(false);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   const moreLinks = mobileNavLinks.filter(
     (link) => !primaryTabs.includes(link.href as (typeof primaryTabs)[number]),
   );

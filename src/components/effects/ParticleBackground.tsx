@@ -40,21 +40,21 @@ interface ParticleBackgroundProps {
   interactive?: boolean;
 }
 
-/** Decorative, observer-gated tsParticles layer. Never intercepts input. */
-function ParticleBackground({
+/**
+ * Desktop/tablet particle layer. Mounted by the gate below only when the
+ * device is not mobile, so on phones none of these hooks (in-view observer,
+ * reduced-motion subscription, options memo) ever run.
+ */
+function ParticleLayer({
   preset,
   className,
   intensity = 1,
   interactive,
-}: ParticleBackgroundProps) {
+  device,
+}: ParticleBackgroundProps & { device: Exclude<ParticleDevice, "mobile"> }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inView = useInView(wrapperRef, { margin: "180px" });
   const reduceMotion = useReducedMotion();
-  const device = useSyncExternalStore(
-    subscribeToViewport,
-    getDevice,
-    (): ParticleDevice => "desktop",
-  );
   const rawId = useId();
   const id = useMemo(() => `rb-particles-${rawId.replace(/:/g, "")}`, [rawId]);
 
@@ -67,9 +67,6 @@ function ParticleBackground({
   );
 
   const onLoaded = useCallback(() => undefined, []);
-
-  // FIX: SKIP PARTICLE LAYER ON MOBILE TO REDUCE JS AND MAIN-THREAD WORK
-  if (device === "mobile") return null;
 
   if (reduceMotion) return null;
 
@@ -95,6 +92,22 @@ function ParticleBackground({
       )}
     </motion.div>
   );
+}
+
+/**
+ * Mobile gate: the only hook that runs on phones is the viewport store
+ * below. Mobile renders nothing and never mounts `ParticleLayer`.
+ */
+function ParticleBackground(props: ParticleBackgroundProps) {
+  const device = useSyncExternalStore(
+    subscribeToViewport,
+    getDevice,
+    (): ParticleDevice => "desktop",
+  );
+
+  if (device === "mobile") return null;
+
+  return <ParticleLayer {...props} device={device} />;
 }
 
 export default memo(ParticleBackground);

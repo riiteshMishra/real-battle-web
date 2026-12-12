@@ -31,6 +31,7 @@ export default function HeroSection() {
           src="/kelly.jpg"
           alt=""
           fill
+          priority
           sizes="(max-width: 639px) 100vw, 0px"
           className="object-cover object-top opacity-65"
         />

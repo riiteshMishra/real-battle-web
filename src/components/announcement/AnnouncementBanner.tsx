@@ -17,6 +17,7 @@ import {
   type AnnouncementVariant,
   type PublicAnnouncement,
 } from "@/src/services/announcements";
+import { useSmoothScrollLock } from "@/src/features/smooth-scroll/smooth-scroll.hooks";
 
 const VARIANTS: Record<
   AnnouncementVariant,
@@ -87,6 +88,19 @@ const AnnouncementBanner = () => {
   const [isOpen, setIsOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  // Shared lock (body overflow + Lenis stop), reference-counted like the
+  // mobile bottom-sheet lock. Replaces the previous manual overflow toggle,
+  // which left Lenis wheel-scrolling the page behind the modal.
+  useSmoothScrollLock(isOpen);
+
+  // Browser back/forward closes the modal (and releases its scroll lock),
+  // matching the Navbar mobile menu and bottom-sheet behaviour.
+  useEffect(() => {
+    const onPopState = () => setIsOpen(false);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   const [data, setData] = useState<PublicAnnouncement[] | undefined>();
   const [isError, setIsError] = useState(false);
 
@@ -133,8 +147,6 @@ const AnnouncementBanner = () => {
     if (!isOpen) return;
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     panelRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -171,7 +183,6 @@ const AnnouncementBanner = () => {
 
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
   }, [isOpen]);

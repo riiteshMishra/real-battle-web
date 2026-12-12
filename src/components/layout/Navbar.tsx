@@ -44,13 +44,22 @@ export default function Navbar() {
   useEffect(() => {
     let lastY = window.scrollY;
     let frame = 0;
+    // Mirror of state so scroll frames only call setHidden on an actual
+    // hide/show transition, never redundantly.
+    let hiddenNow = false;
 
     const update = () => {
       const y = window.scrollY;
       const delta = y - lastY;
 
-      if (y <= 80 || delta < -8) setHidden(false);
-      else if (delta > 8) setHidden(true);
+      let next = hiddenNow;
+      if (y <= 80 || delta < -8) next = false;
+      else if (delta > 8) next = true;
+
+      if (next !== hiddenNow) {
+        hiddenNow = next;
+        setHidden(next);
+      }
 
       lastY = y;
       frame = 0;
@@ -108,7 +117,7 @@ export default function Navbar() {
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: isHidden ? "-100%" : 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.45, ease }}
-        className="border-border-subtle bg-background/85 shadow-card sticky top-0 z-100 border-b backdrop-blur-xl"
+        className="border-border-subtle bg-background/95 shadow-card sticky top-0 z-100 border-b sm:bg-background/85 sm:backdrop-blur-xl"
       >
         <div className="container-page flex h-14 items-center justify-between gap-4">
           <motion.span
