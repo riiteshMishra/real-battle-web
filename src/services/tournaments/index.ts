@@ -36,7 +36,11 @@ export type {
  * given indexable detail pages — see `getTournamentBySlug`.
  */
 
-const TOURNAMENTS_ENDPOINT = "/api/v1/tournaments/public";
+// No public tournaments endpoint exists in the API yet. Keep the labelled
+// demo feed instead of 404ing on every revalidation; set
+// NEXT_PUBLIC_TOURNAMENTS_ENDPOINT when the backend route ships.
+const TOURNAMENTS_ENDPOINT =
+  process.env.NEXT_PUBLIC_TOURNAMENTS_ENDPOINT?.trim() ?? "";
 const FETCH_TIMEOUT_MS = 8_000;
 const REVALIDATE_SECONDS = 300;
 
@@ -201,6 +205,8 @@ const extractList = (payload: unknown): unknown[] => {
 };
 
 const fetchLiveFeed = async (baseUrl: string): Promise<TournamentFeed | null> => {
+  if (!TOURNAMENTS_ENDPOINT) return null;
+
   const response = await fetch(`${baseUrl}${TOURNAMENTS_ENDPOINT}`, {
     headers: { Accept: "application/json" },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
